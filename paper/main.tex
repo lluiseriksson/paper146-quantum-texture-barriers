@@ -16,7 +16,7 @@
 }
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{corollary}{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
@@ -264,7 +264,7 @@ The \emph{standard example} $S_m$ is the bipartite poset on $2m$ elements $\{\rh
 The QST convertibility preorder $(\mathcal{D}(\C^D), \to)$ satisfies:
 \begin{enumerate}
   \item[\emph{(1)}] For $D=2$, $\orddim(\mathcal{D}(\C^2), \to) = 2$, witnessed completely by $(\mathcal{T}_g, \mathcal{T}_w)$.
-  \item[\emph{(2)}] For every $D \ge 3$ and every integer $m \ge 1$, there exists an explicit family of full-rank, rational-entry density operators $\rho_1,\ldots,\rho_m,\sigma_1,\ldots,\sigma_m \in \mathcal{D}(\C^D)$ realizing the standard example $S_m$:
+  \item[\emph{(2)}] For every $D \ge 3$ and every integer $m \ge 1$, there exists an explicit family of full-rank density operators $\rho_1,\ldots,\rho_m,\sigma_1,\ldots,\sigma_m \in \mathcal{D}(\C^D)$ with rational entries in the adapted basis realizing the standard example $S_m$:
   \[
     \rho_i \to \sigma_j \quad\Longleftrightarrow\quad i \neq j \qquad (1 \le i,j \le m),
   \]
@@ -413,7 +413,7 @@ $d_0$ & $55\,045\,230\,669$ & & \\
   = \frac{1-s_\tau}{\mu} + \sum_{k:\,t_k > 0} \frac{w_k(\tau)}{t_k} R_\rho\!\left(\frac{\mu}{t_k}\right).
 \]
 
-\textbf{(2)} For $\alpha \in (1,2)$, substituting $\mu = \lambda u$ in the Euler beta integral $\int_0^\infty u^{1-\alpha}(1+u)^{-1}\,du = \pi/\sin(\pi(\alpha-1))$ gives
+\textbf{(2)} If $s_\rho = \mel{f_1}{P_\rho}{f_1} < 1$, then $\ket{f_1} \notin \supp(\rho)$, so $D_\alpha(f_1\|\rho) = +\infty$ for all $\alpha \in [1,2]$ and $D_\alpha(f_1\|\sigma) \le D_\alpha(f_1\|\rho)$ holds trivially; assume $s_\rho = 1$ when $\alpha \in (1,2)$. For $\alpha \in (1,2)$, substituting $\mu = \lambda u$ in the Euler beta integral $\int_0^\infty u^{1-\alpha}(1+u)^{-1}\,du = \pi/\sin(\pi(\alpha-1))$ gives
 \[
   \int_0^\infty \mu^{1-\alpha} R_\rho(\mu)\,d\mu = \int_0^1 \lambda^{1-\alpha} \frac{\pi}{\sin(\pi(\alpha-1))}\,d\mu_\rho(\lambda) = \frac{\pi}{\sin(\pi(\alpha-1))}\mel{f_1}{\rho^{1-\alpha}}{f_1}.
 \]
@@ -540,7 +540,7 @@ Summing over $\alpha$ yields~\eqref{eq:sos-dissipation} (Figure~\ref{fig:fig3}(a
 By de~Leon's normal form~\cite[Theorem~1]{deLeon2026Convertibility}, $\Lambda_t(\rho) = A_t \rho A_t^\dagger + \Phi_t(R)$ with both summands positive semidefinite.
 Therefore $\ker(\Lambda_t(\rho)) \subseteq \ker(A_t \rho A_t^\dagger)$, and invertibility of $A_t^\dagger$ injects $\ker(A_t \rho A_t^\dagger)$ onto $\ker(\rho)$, giving $\dim\ker(\Lambda_t(\rho)) \le \dim\ker(\rho)$, i.e.\ $\rank(\Lambda_t(\rho)) \ge \rank(\rho)$.
 (The same Liouville determinant argument $\det T(t) = \exp\int_0^t \Tr G(s)\,ds \neq 0$ extends verbatim to any integrable time-dependent CP-divisible Lindbladian $\mathcal{L}_t$.)
-Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every measure-and-prepare channel $\Lambda_\omega$ has $T=0$ ($\det T = 0 \neq e^{t\Tr G}$), and every mixed-to-pure conversion of de~Leon's Corollary~9 drops $\rank(\rho) \ge 2$ to $\rank(\sigma)=1$, none can be realized by a finite-time QST-free GKSL semigroup (Figure~\ref{fig:fig3}(b)).
+Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every QST-free measure-and-prepare channel $\Lambda_\omega(X) = \Tr(f_1 X)f_1 + \Tr((\id_D-f_1)X)\omega$ annihilates every coherence block $\ket{v}\bra{f_1}$ ($\ket{v}\perp\ket{f_1}$) and hence has $T=0$ ($\det T = 0 \neq e^{t\Tr G}$), and every mixed-to-pure conversion of de~Leon's Corollary~9 drops $\rank(\rho) \ge 2$ to $\rank(\sigma)=1$, none can be realized by a finite-time QST-free GKSL semigroup (Figure~\ref{fig:fig3}(b)).
 \end{proof}
 
 \begin{figure}[t]
@@ -554,7 +554,11 @@ Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every measure
 \section{Machine-Checked Formalization and Zero-Float Certification}
 \label{sec:verification}
 
-Every algebraic identity, SOS certificate, constructive no-go bound, and Lindbladian theorem in this paper is backed by a three-layer reproducible verification pipeline archived at \url{https://github.com/lluiseriksson/paper146-quantum-texture-barriers} (tag \texttt{v1.0.0}):
+The algebraic, SOS, combinatorial, and finite-dimensional cores of Theorems~\ref{thm:resolvent}--\ref{thm:gksl} (complementing the arbitrary-$D$ analytic proofs in Sections~\ref{sec:thm1}--\ref{sec:thm4}) are backed by a three-layer reproducible verification pipeline archived at tag \texttt{v1.0.2} of
+\begin{center}
+  \url{https://github.com/lluiseriksson/paper146-quantum-texture-barriers}
+\end{center}
+comprising:
 
 \begin{enumerate}
   \item \textbf{Constructive Lean~4.36.0 Formalization (\texttt{lean/QuantumTextureBarriers.lean}):}
