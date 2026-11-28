@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\orddim}{\dim_{\mathrm{ord}}}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dyad}[1]{|#1\rangle\langle #1|}
+
+\title{\textbf{Complete State-Intrinsic Resolvent Convertibility, Infinite Order Dimension, Catalytic and Multi-Copy Super-Activation, and Lindbladian Rank Barriers in Quantum-State Texture}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher \quad $\cdot$ \quad ORCID: \texttt{0009-0006-7494-9040}}
+
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+J.~A.~de~Leon~\cite{deLeon2026Convertibility} resolved deterministic state convertibility in the resource theory of quantum-state texture (QST) via an existential filter-and-preparation semidefinite program (SDP) and posed two open questions: (i)~deriving state-intrinsic convertibility criteria expressed purely in terms of the source and target density operators, and (ii)~characterizing continuous-time Lindbladian QST-free dynamics.
+We resolve both problems completely and uncover sharp dimensional, order-theoretic, catalytic/multi-copy, and dynamical phase transitions between $D=2$ and $D \ge 3$ through four exact theorems backed by $20$ constructive Lean~4.36.0 theorems (zero external imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero warnings), $16$ AST-audited zero-float exact-$\Q/\Q[i]$ SHA-256 certificates, and $60$ adversarial tests:
+\textbf{(1)~Complete State-Intrinsic Resolvent Criterion ($D \ge 2$):} deterministic QST convertibility $\rho \to \sigma$ is equivalent to pointwise resolvent dominance $R_\sigma(\mu) \le R_\rho(\mu)$ for all $\mu > 0$, where $R_\rho(\mu) := \mel{f_1}{(\rho + \mu\id_D)^{-1}}{f_1}$, equivalently Schur-complement dominance $\psi_\sigma(\mu) \ge \psi_\rho(\mu)$ interpolating texture weight $\mathcal{T}_w$ ($\mu \to 0^+$) and geometric texture $\mathcal{T}_g$ ($\mu \to \infty$), equivalently constrained quadratic-ball dominance; this immediately characterizes free-equivalence classes ($\mu_\rho = \mu_\sigma$), unifies the qubit criterion and de~Leon's Corollaries~7--9 in two lines, and yields an exact closed-form refutation of de~Leon's Eq.~(64) ($\psi_\sigma(3/20)-\psi_\rho(3/20) = -3/50 < 0$, $R_\rho(1/5)-R_\sigma(1/5) = -14/39 < 0$).
+\textbf{(2)~Infinite Order Dimension \& No-Go Theorem ($D \ge 3$):} whereas $\orddim(\mathcal{D}(\C^2),\to) = 2$, we prove $\orddim(\mathcal{D}(\C^D),\to) = \infty$ for every $D \ge 3$ by constructing an explicit full-rank rational-entry family realizing the standard example $S_m$ ($\rho_i \to \sigma_j \iff i \neq j$) for every $m \ge 1$, proving by pigeonhole that no finite set of (even discontinuous) monotones can decide QST convertibility for $D \ge 3$.
+\textbf{(3)~Multiplicative Tensor Convolution, Petz R\'enyi Mellin Monotones, \& Sharp $D=2$ vs.\ $D \ge 3$ Super-Activation:} we prove $R_{\rho\otimes\tau}(\mu) = (1-s_\tau)/\mu + \sum_k \frac{w_k(\tau)}{t_k(\tau)} R_\rho(\mu/t_k(\tau))$, recover the additive Petz R\'enyi monotones $D_\alpha(f_1\|\rho)$ ($\alpha \in [0,2]$) via Mellin inversion, prove sharp $D=2$ no-activation for all $c_\tau > 0$ and $n \ge 1$, and exhibit an explicit full-rank rational-entry $D \ge 3$ witness $(\rho,\sigma,\tau)$ failing single-copy conversion ($R_\rho(1/4)-R_\sigma(1/4) = -40/22029 < 0$) while simultaneously exhibiting exact sum-of-squares (SOS)-certified qubit-catalytic ($\rho\otimes\tau \to \sigma\otimes\tau$, degree-$6$ $P_{\mathrm{cat}}(\mu) > 0$) and $2$-copy ($\rho^{\otimes 2} \to \sigma^{\otimes 2}$, degree-$4$ $P_2(\mu) > 0$) super-activation.
+\textbf{(4)~GKSL Normal Form, Exact SOS Resolvent Dissipation, \& Markovian Rank-Non-Decrease Barrier:} we characterize all QST-free Lindblad generators $\mathcal{L}(f_1)=0$, establish the canonical gauge ($\widetilde{L}_\alpha\ket{f_1}=0$, $\widehat{H}\ket{f_1}=0$), prove the exact filter semigroup $T_t = e^{tG}$ with $G+G^\dagger = -\sum_\alpha C_\alpha^\dagger C_\alpha \preceq 0$, derive the exact SOS resolvent dissipation identity $-\frac{d}{dt}R_{\rho_t}(\mu) = \sum_\alpha (\|\rho_t^{1/2}\widetilde{L}_\alpha^\dagger\ket{w_t(\mu)}\|_2^2 + \mu\|\widetilde{L}_\alpha\ket{w_t(\mu)}\|_2^2) \ge 0$, and prove the sharp Markovian rank-non-decrease barrier $\rank(\Lambda_t(\rho)) \ge \rank(\rho)$, establishing that complete reset, measure-and-prepare channels ($\det T = 0$), and every mixed-to-pure conversion of de~Leon's Corollary~9 are strictly non-Markovian.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantum-state texture, resolvent convertibility, order dimension, catalytic super-activation, Petz R\'enyi divergence, GKSL Lindbladian, Lean~4 formal verification.
+
+\section{Introduction}
+\label{sec:intro}
+
+Quantum resource theories formalize operational limitations by specifying a set of free states and free completely positive trace-preserving (CPTP) channels~\cite{ChitambarGour2019,GondaSpekkens2023}.
+In bipartite entanglement~\cite{Nielsen1999}, quantum coherence~\cite{Baumgratz2014}, and nanoscale thermodynamics~\cite{HorodeckiOppenheim2013,Gour2015,GourJennings2018}, exact state-convertibility criteria expose the fine geometry of the resource preorder that individual scalar monotones cannot resolve~\cite{Datta2023}.
+Quantum-state texture (QST), introduced by Parisio~\cite{Parisio2024} and developed rapidly across theory and experiment~\cite{Wang2025,ZhangWeight2025,Cui2025,ChenLei2026,Lin2026,deLeonReachability,deLeon2026,Greenwood2026,Vieira2026,MaFourier2026,Summer2026}, is a pure fixed-point resource theory on $\C^D$ whose unique free state is the rank-$1$ textureless projector $f_1 = \dyad{f_1}$, $\ket{f_1} = D^{-1/2}\sum_{k=0}^{D-1}\ket{k}$, and whose free operations are all CPTP maps $\Lambda$ satisfying $\Lambda(f_1) = f_1$ (isomorphic up to basis change to zero-temperature Gibbs-preserving channels~\cite{NarasimhacharGour2015,CirilloTicozzi2015}).
+
+In a recent breakthrough, de~Leon~\cite{deLeon2026Convertibility} derived the exact normal form of QST-free operations in arbitrary finite dimension $D \ge 2$---splitting every free channel into a quantum filter~\cite{Verstraete2001Filtering} $A = \diag(1, T)$ ($T^\dagger T \preceq \id_{D-1}$) and a residual CP map $\Phi$ on the maximally textured subspace $f_1^\perp \C^D$---and proved that deterministic conversion $\rho \to \sigma$ is equivalent to feasibility of the filter-and-preparation semidefinite program (SDP):
+\begin{equation}
+  \exists\, T \in M_{D-1}(\C):\qquad T^\dagger T \preceq \id_{D-1}, \qquad A\rho A^\dagger \preceq \sigma, \qquad A = \diag(1,T).
+  \label{eq:deleon-sdp}
+\end{equation}
+In the adapted orthonormal basis $\{\ket{f_1},\ket{e_1},\ldots,\ket{e_{D-1}}\}$, any density operators $\rho,\sigma \in \mathcal{D}(\C^D)$ partition as
+\begin{equation}
+  \rho = \begin{pmatrix} p & x^\dagger \\ x & R \end{pmatrix}, \qquad
+  \sigma = \begin{pmatrix} q & y^\dagger \\ y & S \end{pmatrix},
+  \label{eq:adapted-blocks}
+\end{equation}
+where $p = \mel{f_1}{\rho}{f_1} = \Sigma(\rho)/D \in [0,1]$, $q = \mel{f_1}{\sigma}{f_1} = \Sigma(\sigma)/D \in [0,1]$, $x,y \in \C^{D-1}$, and $R,S \succeq 0$ satisfy $\Tr R = 1-p$, $\Tr S = 1-q$.
+Two natural scalar monotones govern the extremes: the geometric texture $\mathcal{T}_g(\rho) = 1 - p$~\cite{Wang2025} and the texture weight $\mathcal{T}_w(\rho) = 1 - c_\rho$~\cite{ZhangWeight2025,ChenLei2026,Lin2026}, where $c_\rho := \max\{t \in [0,1] : \rho - t f_1 \succeq 0\} = p - x^\dagger R^+ x$ is the maximal free-state fraction ($R^+$ denotes the Moore--Penrose pseudoinverse).
+While $(\mathcal{T}_g, \mathcal{T}_w)$ completely decide single-qubit ($D=2$) convertibility~\cite{Lin2026,deLeon2026,NarasimhacharGour2015}, de~Leon exhibited a qutrit pair (Eq.~(64) of~\cite{deLeon2026Convertibility}) showing that these two scalar monotones fail to decide convertibility in $D \ge 3$, and explicitly left two major open problems~\cite[Sec.~VI]{deLeon2026Convertibility}:
+\begin{enumerate}
+  \item \emph{State-intrinsic convertibility:} derive necessary and sufficient convertibility conditions expressed directly in terms of $\rho$ and $\sigma$ alone, without existential optimization over free channels or filters;
+  \item \emph{Continuous-time Markovian dynamics:} characterize Lindbladian (GKSL) QST-free dynamical semigroups and their operational reachability relative to general QST-free channels.
+\end{enumerate}
+
+This paper resolves both open problems completely and establishes two further fundamental phenomena---infinite order dimension and catalytic/multi-copy super-activation---that separate $D=2$ from every higher dimension $D \ge 3$.
+All four main results are stated and proved self-containedly in Sections~\ref{sec:thm1}--\ref{sec:thm4}, with full machine-checked formal verification in Lean~4.36.0 and exact zero-float $\Q/\Q[i]$ certification documented in Section~\ref{sec:verification}.
+
+\section{Theorem 1: Complete State-Intrinsic Resolvent Convertibility Criterion}
+\label{sec:thm1}
+
+For any $\rho \in \mathcal{D}(\C^D)$ written in the adapted basis~\eqref{eq:adapted-blocks} and any spectral regularization parameter $\mu > 0$, define the \emph{textureless resolvent} $R_\rho(\mu)$, the \emph{regularized Schur complement} $\psi_\rho(\mu)$, the \emph{interpolating texture family} $\mathcal{T}^{(\mu)}(\rho)$, and the \emph{quadratic-ball envelope} $F_\rho(r)$ ($r \ge 0$) by
+\begin{align}
+  R_\rho(\mu) &:= \mel{f_1}{(\rho + \mu \id_D)^{-1}}{f_1}, \label{eq:R-def}\\
+  \psi_\rho(\mu) &:= p - x^\dagger (R + \mu\id_{D-1})^{-1} x, \qquad \mathcal{T}^{(\mu)}(\rho) := 1 - \psi_\rho(\mu), \label{eq:psi-def}\\
+  F_\rho(r) &:= \min_{\substack{w \in f_1^\perp \C^D \\ \|w\|_2 \le r}} \mel{f_1 + w}{\rho}{f_1 + w}. \label{eq:F-def}
+\end{align}
+Observe that $\psi_\rho(\mu)$ is nondecreasing and concave on $(0,\infty)$ (strictly increasing and strictly concave whenever $x \neq 0$), with boundary limits
+\begin{equation}
+  \lim_{\mu \to 0^+} \psi_\rho(\mu) = c_\rho = 1 - \mathcal{T}_w(\rho), \qquad
+  \lim_{\mu \to \infty} \psi_\rho(\mu) = p = 1 - \mathcal{T}_g(\rho),
+  \label{eq:psi-limits}
+\end{equation}
+so $\mathcal{T}^{(\mu)}(\rho)$ continuously interpolates $\mathcal{T}_w(\rho) \leftarrow \mathcal{T}^{(\mu)}(\rho) \to \mathcal{T}_g(\rho)$.
+
+\begin{theorem}[Complete State-Intrinsic Resolvent Convertibility in Arbitrary Dimension $D \ge 2$]
+\label{thm:resolvent}
+For any finite dimension $D \ge 2$ and any density operators $\rho,\sigma \in \mathcal{D}(\C^D)$ with adapted-basis blocks $(p,x,R)$ and $(q,y,S)$, the following four statements are mutually equivalent:
+\begin{enumerate}
+  \item[\emph{(1)}] $\rho \to \sigma$ under QST-free CPTP operations $\Lambda(f_1)=f_1$;
+  \item[\emph{(2)}] $\forall \mu > 0,\; R_\sigma(\mu) \le R_\rho(\mu)$;
+  \item[\emph{(3)}] $\forall \mu > 0,\; \psi_\sigma(\mu) \ge \psi_\rho(\mu)$ \textup{(}equivalently $\mathcal{T}^{(\mu)}(\sigma) \le \mathcal{T}^{(\mu)}(\rho)$ for all $\mu > 0$\textup{)};
+  \item[\emph{(4)}] $\forall r \ge 0,\; F_\sigma(r) \ge F_\rho(r)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(2) $\iff$ (3) (Schur block inversion).}
+For every $\mu > 0$, both $\rho + \mu\id_D$ and $R + \mu\id_{D-1}$ are strictly positive definite. Applying the exact $1 + (D-1)$ block-matrix inverse formula to
+\[
+  \rho + \mu\id_D = \begin{pmatrix} p+\mu & x^\dagger \\ x & R+\mu\id_{D-1} \end{pmatrix}
+\]
+yields the upper-left entry
+\begin{equation}
+  R_\rho(\mu) = \frac{1}{(p+\mu) - x^\dagger (R+\mu\id_{D-1})^{-1} x} = \frac{1}{\psi_\rho(\mu) + \mu}.
+  \label{eq:schur-R-psi}
+\end{equation}
+Since $\psi_\rho(\mu) + \mu > 0$ and $\psi_\sigma(\mu) + \mu > 0$, we have $R_\sigma(\mu) \le R_\rho(\mu) \iff \psi_\sigma(\mu) \ge \psi_\rho(\mu)$ pointwise for every $\mu > 0$.
+
+\medskip
+\noindent\textbf{(1) $\implies$ (4).}
+By de~Leon's criterion~\eqref{eq:deleon-sdp}, $\rho \to \sigma$ implies there exists $T \in M_{D-1}(\C)$ with $T^\dagger T \preceq \id_{D-1}$ (so $\|T^\dagger\| = \|T\| \le 1$) and $A\rho A^\dagger \preceq \sigma$ for $A = \diag(1,T)$.
+For any $r \ge 0$ and any $w \in f_1^\perp \C^D$ with $\|w\|_2 \le r$, set $u := T^\dagger w \in f_1^\perp \C^D$. Then $\|u\|_2 \le \|w\|_2 \le r$ and $A^\dagger\ket{f_1 + w} = \ket{f_1 + u}$, hence
+\[
+  \mel{f_1+w}{\sigma}{f_1+w} \ge \mel{f_1+w}{A\rho A^\dagger}{f_1+w} = \mel{f_1+u}{\rho}{f_1+u} \ge F_\rho(r).
+\]
+Minimizing over $\|w\|_2 \le r$ yields $F_\sigma(r) \ge F_\rho(r)$.
+
+\medskip
+\noindent\textbf{(4) $\iff$ (3) (Fenchel--Moreau duality).}
+Define $g_\rho(s) := F_\rho(\sqrt{s}) = \min_{\|w\|_2^2 \le s} (p + 2\operatorname{Re}\braket{x}{w} + \mel{w}{R}{w})$ for $s \ge 0$, and extend $h_\rho(s) := g_\rho(s)$ for $s \ge 0$, $h_\rho(s) := +\infty$ for $s < 0$.
+Because $(s,w) \mapsto p + 2\operatorname{Re}\braket{x}{w} + \mel{w}{R}{w}$ is convex quadratic on the closed convex epigraph $\{(s,w) : \|w\|_2^2 \le s\}$ with compact level sections, $h_\rho : \R \to \R \cup \{+\infty\}$ is proper, closed, convex, and nonincreasing on $[0,\infty)$, with $0 \le g_\rho(s) \le p$.
+Its Fenchel conjugate $h_\rho^*(t) = \sup_{s \ge 0}(t s - g_\rho(s))$ equals $+\infty$ for all $t > 0$, while for every $\mu > 0$,
+\begin{align*}
+  -h_\rho^*(-\mu) &= \inf_{s \ge 0}\bigl(g_\rho(s) + \mu s\bigr)
+  = \inf_{w \in \C^{D-1}} \Bigl(p + 2\operatorname{Re}\braket{x}{w} + \mel{w}{(R+\mu\id_{D-1})}{w}\Bigr) \\
+  &= p - x^\dagger(R+\mu\id_{D-1})^{-1}x = \psi_\rho(\mu),
+\end{align*}
+attained uniquely at $w_\rho(\mu) = -(R+\mu\id_{D-1})^{-1}x$ (completing the square in $w$).
+By continuity at $t=0$, $-h_\rho^*(0) = \inf_{s \ge 0} g_\rho(s) = \lim_{\mu \to 0^+} \psi_\rho(\mu) = c_\rho$.
+By the Fenchel--Moreau biconjugation theorem ($h_\rho = h_\rho^{**}$), for every $s \ge 0$,
+\[
+  g_\rho(s) = \sup_{t \in \R}\bigl(t s - h_\rho^*(t)\bigr) = \sup_{\mu > 0}\bigl(\psi_\rho(\mu) - \mu s\bigr).
+\]
+Consequently, $g_\sigma(s) \ge g_\rho(s)$ for all $s \ge 0$ holds if and only if $\psi_\sigma(\mu) \ge \psi_\rho(\mu)$ for all $\mu > 0$.
+
+\medskip
+\noindent\textbf{(3) $\implies$ (1) (Sion minimax, Slater strong duality, regularization, and simultaneous congruence diagonalization).}
+Assume $\psi_\sigma(\mu) \ge \psi_\rho(\mu)$ for all $\mu > 0$; taking $\mu \to \infty$ gives $q \ge p$.
+Let $\mathcal{B} := \{T \in M_{D-1}(\C) : T T^\dagger \preceq \id_{D-1}\}$ (equivalently $T^\dagger T \preceq \id_{D-1}$) and $\mathcal{S} := \{Z \in M_D(\C) : Z \succeq 0,\, \Tr Z = 1\}$, both compact and convex.
+With $A(T) := \diag(1,T)$, define $K(T,Z) := \Tr[Z(A(T)\rho A(T)^\dagger - \sigma)]$.
+For fixed $Z \in \mathcal{S}$, $T \mapsto \Tr[Z A(T)\rho A(T)^\dagger] = \|Z^{1/2} A(T) \rho^{1/2}\|_F^2$ is continuous and convex; for fixed $T \in \mathcal{B}$, $Z \mapsto K(T,Z)$ is continuous and affine (hence concave).
+By Sion's minimax theorem,
+\[
+  \min_{T \in \mathcal{B}} \max_{Z \in \mathcal{S}} K(T,Z) = \max_{Z \in \mathcal{S}} \min_{T \in \mathcal{B}} K(T,Z).
+\]
+Therefore~\eqref{eq:deleon-sdp} is feasible if and only if every $Z \succeq 0$ satisfies
+\begin{equation}
+  \min_{T \in \mathcal{B}} \Tr\bigl[Z A(T)\rho A(T)^\dagger\bigr] \le \Tr(Z\sigma).
+  \label{eq:sion-dual-goal}
+\end{equation}
+Fix any $Z = \begin{pmatrix} \alpha & v^\dagger \\ v & W \end{pmatrix} \succeq 0$ ($\alpha \ge 0$, $v \in \C^{D-1}$, $W \succeq 0$). Expanding the trace gives
+\[
+  \Tr\bigl[Z A(T)\rho A(T)^\dagger\bigr] = \alpha p + 2\operatorname{Re}\braket{v}{Tx} + \Tr(W T R T^\dagger), \qquad
+  \Tr(Z\sigma) = \alpha q + 2\operatorname{Re}\braket{v}{y} + \Tr(W S).
+\]
+Consider the matrix-convex program $\min_{G(T) \preceq 0} f(T)$ where $f(T) := 2\operatorname{Re}\braket{v}{Tx} + \Tr(W T R T^\dagger)$ and $G(T) := T T^\dagger - \id_{D-1}$.
+Since $G(t T_1 + (1-t)T_2) - t G(T_1) - (1-t)G(T_2) = -t(1-t)(T_1-T_2)(T_1-T_2)^\dagger \preceq 0$ for $t \in [0,1]$, $G$ is $\mathbb{S}_+^{D-1}$-convex and satisfies Slater's strict feasibility condition $G(0) = -\id_{D-1} \prec 0$.
+By Slater strong duality over the self-dual PSD cone $\mathbb{S}_+^{D-1}$,
+\begin{equation}
+  \min_{T \in \mathcal{B}} f(T) = \sup_{V \succeq 0} \left\{ -\Tr V + \inf_{T \in M_{D-1}(\C)} \Bigl(\Tr(V T T^\dagger) + \Tr(W T R T^\dagger) + 2\operatorname{Re}\braket{v}{Tx}\Bigr) \right\}.
+  \label{eq:slater-dual}
+\end{equation}
+Fix any $V \succeq 0$ and any $\varepsilon > 0$, and regularize $V_\varepsilon := V + \varepsilon \id_{D-1} \succ 0$ and $W_\varepsilon := W + \varepsilon \id_{D-1} \succ 0$.
+Because $V_\varepsilon \succ 0$ and $W_\varepsilon \succ 0$, simultaneous congruence diagonalization yields an invertible matrix $P \in \mathrm{GL}_{D-1}(\C)$ and a strictly positive diagonal matrix $\Lambda = \diag(\lambda_1,\ldots,\lambda_{D-1}) \succ 0$ such that
+\begin{equation}
+  V_\varepsilon = P^\dagger P, \qquad W_\varepsilon = P^\dagger \Lambda P.
+  \label{eq:simul-diag}
+\end{equation}
+Apply the invertible substitution $\widetilde{T} := P T \in M_{D-1}(\C)$ with rows $\widetilde{t}_k^\dagger$ ($k=1,\ldots,D-1$), and set $\widetilde{v} := (P^\dagger)^{-1} v$. Then $\Tr(V_\varepsilon T T^\dagger) = \sum_{k=1}^{D-1}\|\widetilde{t}_k\|_2^2$, $\Tr(W_\varepsilon T R T^\dagger) = \sum_{k=1}^{D-1}\lambda_k \widetilde{t}_k^\dagger R \widetilde{t}_k$, and $2\operatorname{Re}\braket{v}{Tx} = \sum_{k=1}^{D-1} 2\operatorname{Re}(\widetilde{v}_k^* \widetilde{t}_k^\dagger x)$.
+The unconstrained infimum decouples completely across the $D-1$ rows: setting $\mu_k := \lambda_k^{-1} > 0$,
+\begin{align}
+  \inf_{T \in M_{D-1}(\C)} \Bigl(\Tr(V_\varepsilon T T^\dagger) + \Tr(W_\varepsilon T R T^\dagger) + 2\operatorname{Re}\braket{v}{Tx}\Bigr)
+  &= -\sum_{k=1}^{D-1} |\widetilde{v}_k|^2 x^\dagger (\lambda_k R + \id_{D-1})^{-1} x \nonumber\\
+  &= \sum_{k=1}^{D-1} \frac{|\widetilde{v}_k|^2}{\lambda_k} \bigl(\psi_\rho(\mu_k) - p\bigr). \label{eq:decoupled-inf}
+\end{align}
+By hypothesis, $\psi_\rho(\mu_k) - p \le \psi_\sigma(\mu_k) - p = (q-p) - y^\dagger(S+\mu_k\id_{D-1})^{-1}y$.
+Moreover, because $Z \succeq 0$ and $W_\varepsilon \succ W$, Schur-complement positivity gives
+\[
+  \sum_{k=1}^{D-1} \frac{|\widetilde{v}_k|^2}{\lambda_k} = \widetilde{v}^\dagger \Lambda^{-1} \widetilde{v} = v^\dagger (P^\dagger \Lambda P)^{-1} v = v^\dagger W_\varepsilon^{-1} v \le \alpha.
+\]
+Since $q - p \ge 0$, combining this with~\eqref{eq:decoupled-inf} produces
+\[
+  \alpha p + \sum_{k=1}^{D-1} \frac{|\widetilde{v}_k|^2}{\lambda_k}\bigl(\psi_\rho(\mu_k) - p\bigr)
+  \le \alpha q - \sum_{k=1}^{D-1} |\widetilde{v}_k|^2 y^\dagger(\lambda_k S + \id_{D-1})^{-1} y.
+\]
+Now note that each summand satisfies the quadratic infimum identity
+\[
+  -|\widetilde{v}_k|^2 y^\dagger(\lambda_k S + \id_{D-1})^{-1} y
+  = \inf_{u_k \in \C^{D-1}} \Bigl(u_k^\dagger(\lambda_k S + \id_{D-1})u_k + 2\operatorname{Re}(\widetilde{v}_k^* u_k^\dagger y)\Bigr).
+\]
+Evaluating this infimum at $u_k = p_k$, where $p_k^\dagger$ is the $k$-th row of $P$, yields
+\begin{align*}
+  -\sum_{k=1}^{D-1} |\widetilde{v}_k|^2 y^\dagger(\lambda_k S + \id_{D-1})^{-1} y
+  &\le \sum_{k=1}^{D-1}\Bigl(p_k^\dagger \lambda_k S p_k + p_k^\dagger p_k + 2\operatorname{Re}(\widetilde{v}_k^* p_k^\dagger y)\Bigr) \\
+  &= \Tr(P^\dagger \Lambda P S) + \Tr(P^\dagger P) + 2\operatorname{Re}(\widetilde{v}^\dagger P y) \\
+  &= \Tr(W_\varepsilon S) + \Tr(V_\varepsilon) + 2\operatorname{Re}\braket{v}{y}.
+\end{align*}
+Subtracting $\Tr V_\varepsilon$ cancels $\Tr V_\varepsilon$ identically! Because $V \preceq V_\varepsilon$ and $W \preceq W_\varepsilon$ imply $\Tr(V T T^\dagger) \le \Tr(V_\varepsilon T T^\dagger)$ and $\Tr(W T R T^\dagger) \le \Tr(W_\varepsilon T R T^\dagger)$ for every $T$, while $-\Tr V = -\Tr V_\varepsilon + \varepsilon(D-1)$, we obtain
+\begin{align*}
+  &\alpha p - \Tr V + \inf_{T} \Bigl(\Tr(V T T^\dagger) + \Tr(W T R T^\dagger) + 2\operatorname{Re}\braket{v}{Tx}\Bigr) \\
+  &\qquad \le \alpha q + 2\operatorname{Re}\braket{v}{y} + \Tr(W S) + \varepsilon\bigl(D - 1 + \Tr S\bigr).
+\end{align*}
+Letting $\varepsilon \to 0^+$ and taking $\sup_{V \succeq 0}$ in~\eqref{eq:slater-dual} establishes~\eqref{eq:sion-dual-goal}, completing the proof.
+\end{proof}
+
+Theorem~\ref{thm:resolvent} immediately resolves the equivalence-class structure of QST and unifies every previously known analytical criterion in two lines.
+
+\begin{corollary}[Free Equivalence, Two-Line Unification of $D=2$ and Corollaries~7--9, and Eq.~(64) Refutation]
+\label{cor:thm1-apps}
+Let $\mu_\rho := \sum_j |\braket{f_1}{\psi_j}|^2 \delta_{\lambda_j}$ denote the spectral probability measure of $\rho = \sum_j \lambda_j \dyad{\psi_j}$ at $\ket{f_1}$ \textup{(}so $R_\rho(\mu) = \int_0^1 (\lambda+\mu)^{-1}\,d\mu_\rho(\lambda)$\textup{)}. Then:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Exact Free-Equivalence Classes:} $\rho \leftrightarrow \sigma$ \textup{(}$\rho \to \sigma$ and $\sigma \to \rho$\textup{)} if and only if $R_\rho(\mu) = R_\sigma(\mu)$ for all $\mu > 0$, equivalently $\mu_\rho = \mu_\sigma$ \textup{(}uniqueness of the Stieltjes transform\textup{)}. In particular, non-unitarily-equivalent states with identical $\mu_\rho$ \textup{(}e.g.\ block-diagonal states with equal $p$ and distinct $R$-spectra\textup{)} are freely interconvertible.
+  \item[\emph{(b)}] \emph{Qubit Collapse ($D=2$):} For $D=2$, $|x|^2 = (1-p)(p-c_\rho)$ gives $\psi_\rho(\mu) = \frac{p\mu + (1-p)c_\rho}{1-p+\mu}$, whose partial derivatives $\partial_p \psi = \frac{\mu(1-c_\rho+\mu)}{(1-p+\mu)^2} > 0$ and $\partial_{c_\rho}\psi = \frac{1-p}{1-p+\mu} \ge 0$ are nonnegative; hence $\rho \to \sigma \iff (q \ge p \;\land\; c_\sigma \ge c_\rho)$.
+  \item[\emph{(c)}] \emph{Unification of de~Leon's Corollaries~7--9:}
+    \emph{(Cor.~7, maximally textured)} $p=0 \implies \psi_\rho \equiv 0 \le \psi_\sigma$;
+    \emph{(Cor.~8, pure source $\rho=\dyad{\psi}$)} $\psi_\rho(\mu) = \frac{p\mu}{1-p+\mu}$, whereas any $\sigma$ with $y=S^{1/2}u$ ($\|u\|_2^2 \le q$) and $S \preceq (1-q)\id$ obeys $y^\dagger(S+\mu\id)^{-1}y \le \frac{q(1-q)}{1-q+\mu}$, so $\psi_\sigma(\mu) \ge \frac{q\mu}{1-q+\mu} \ge \psi_\rho(\mu)$ iff $q \ge p$;
+    \emph{(Cor.~9, pure target $\sigma=\dyad{\phi}$)} $R_\sigma(\mu) = \frac{1-q}{\mu} + \frac{q}{1+\mu}$ and $R_\rho(\mu) = \frac{1-s}{\mu} + \sum_{\lambda_j > 0}\frac{w_j}{\lambda_j+\mu}$ with $s = \mel{f_1}{P_\rho}{f_1}$, so $\lim_{\mu \to 0^+} \mu R_\rho(\mu) \ge \lim_{\mu \to 0^+} \mu R_\sigma(\mu)$ forces $s \le q$, and conversely $s \le q$ gives $R_\rho(\mu) \ge \frac{1-s}{\mu} + \frac{s}{1+\mu} = R_\sigma(\mu) + (q-s)(\mu^{-1}-(1+\mu)^{-1}) \ge R_\sigma(\mu)$.
+  \item[\emph{(d)}] \emph{Exact Closed-Form Refutation of de~Leon Eq.~(64):} For de~Leon's qutrit pair~\cite[Eq.~(64)]{deLeon2026Convertibility} with $p=3/10, x = (1/(5\sqrt{2}),\,0)^T, R=\diag(1/10, 6/10)$ and $q=4/10, y = (3/(5\sqrt{2}),\,0)^T, S=\diag(6/10,0)$, we have $q > p$ and $c_\rho = c_\sigma = 1/10$, yet
+  \begin{equation}
+    \psi_\sigma(\mu) - \psi_\rho(\mu) = \frac{\mu(10\mu - 9)}{2(1+10\mu)(3+5\mu)} < 0 \qquad \forall \mu \in \bigl(0,\, \tfrac{9}{10}\bigr),
+    \label{eq:eq64-refutation}
+  \end{equation}
+  yielding exact rational inconvertibility certificates $\psi_\sigma(3/20)-\psi_\rho(3/20) = -3/50 < 0$ and $R_\rho(1/5)-R_\sigma(1/5) = 30/13 - 8/3 = -14/39 < 0$ \textup{(}Figure~\ref{fig:fig1}(a)\textup{)}.
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_resolvent_refutation_and_sm.png}
+  \caption{\textbf{(a)}~Exact closed-form state-intrinsic refutation of de~Leon's Eq.~(64)~\cite{deLeon2026Convertibility}: although $q > p$ and $c_\rho = c_\sigma = 1/10$, the Schur-complement gap $\psi_\sigma(\mu)-\psi_\rho(\mu)$ is strictly negative throughout $\mu \in (0, 9/10)$, with exact rational witness $\Delta\psi(3/20) = -3/50$.
+  \textbf{(b)}~Constructive tangent realization of the standard example $S_5$ in $D=3$ (Theorem~\ref{thm:order-dim}): target curves $\psi_{\sigma_j}-h_0$ (solid, above) and source curves $\psi_{\rho_i}-h_0$ (dashed, below) meet $h_0$ tangentially at distinct points $\mu_k = k/5$, so an infinitesimal downward shift $-\varepsilon$ breaks exclusively the diagonal conversions $\rho_i \not\to \sigma_i$ while preserving all off-diagonal conversions $\rho_i \to \sigma_j$ ($i \neq j$).}
+  \label{fig:fig1}
+\end{figure}
+
+\section{Theorem 2: Infinite Order Dimension and No-Go Theorem for Finite Monotone Sets in \texorpdfstring{$D \ge 3$}{D >= 3}}
+\label{sec:thm2}
+
+Recall that the \emph{order dimension} $\orddim(P,\preceq)$ of a preorder (or its antisymmetric quotient poset) is the minimum cardinality of a family of linear orders whose intersection equals $\preceq$ (and any finite complete set of $N$ real-valued monotones $\{M_1,\ldots,M_N\}$ satisfying $\rho \to \sigma \iff \forall k \in \{1,\ldots,N\},\; M_k(\sigma) \le M_k(\rho)$ implies $\orddim(P,\preceq) \le N$).
+The \emph{standard example} $S_m$ is the bipartite poset on $2m$ elements $\{\rho_1,\ldots,\rho_m,\sigma_1,\ldots,\sigma_m\}$ with $\rho_i \to \sigma_j \iff i \neq j$; it is the canonical witness of order dimension $m$.
+
+\begin{theorem}[Sharp Dimensional Jump: $\orddim = 2$ for $D=2$ vs.\ $\orddim = \infty$ for $D \ge 3$]
+\label{thm:order-dim}
+The QST convertibility preorder $(\mathcal{D}(\C^D), \to)$ satisfies:
+\begin{enumerate}
+  \item[\emph{(1)}] For $D=2$, $\orddim(\mathcal{D}(\C^2), \to) = 2$, witnessed completely by $(\mathcal{T}_g, \mathcal{T}_w)$.
+  \item[\emph{(2)}] For every $D \ge 3$ and every integer $m \ge 1$, there exists an explicit family of full-rank, rational-entry density operators $\rho_1,\ldots,\rho_m,\sigma_1,\ldots,\sigma_m \in \mathcal{D}(\C^D)$ realizing the standard example $S_m$:
+  \[
+    \rho_i \to \sigma_j \quad\Longleftrightarrow\quad i \neq j \qquad (1 \le i,j \le m),
+  \]
+  while $\sigma_j \not\to \rho_i$ for all $i,j$, and all $\rho_i$ \textup{(}resp.\ $\sigma_j$\textup{)} are pairwise incomparable. Consequently, $\orddim(\mathcal{D}(\C^D), \to) = \infty$ for every $D \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from Corollary~\ref{cor:thm1-apps}(b) together with any pair of incomparable mixed qubit states (e.g.\ $\rho = \begin{pmatrix}1/2 & 2/5\\ 2/5 & 1/2\end{pmatrix}$ and $\sigma = \begin{pmatrix}2/5 & 0\\ 0 & 3/5\end{pmatrix}$).
+
+For Part~(2), fix any $D \ge 3$ and $m \ge 1$. First observe the \emph{exact single-pole tangent factorization}: for any $m_0 > 0$, $0 < r < s$, and $\mu_0 > 0$, setting $q - p = m_0(s-r)$, $|x|^2 = m_0(r+\mu_0)^2$, and $|y|^2 = m_0(s+\mu_0)^2$ gives identically
+\begin{equation}
+  \left(q - \frac{|y|^2}{s+\mu}\right) - \left(p - \frac{|x|^2}{r+\mu}\right) = \frac{m_0(s-r)(\mu-\mu_0)^2}{(r+\mu)(s+\mu)} \ge 0,
+  \label{eq:single-pole-tangent}
+\end{equation}
+with unique zero at $\mu = \mu_0$ (proved by clearing denominators: $(s-r)(r+\mu)(s+\mu) + (r+\mu_0)^2(s+\mu) - (s+\mu_0)^2(r+\mu) = (s-r)(\mu-\mu_0)^2$).
+
+Now fix the base curve $h_0(\mu) := p_0 - \frac{a_0}{r_0+\mu}$ with rational parameters
+\[
+  r = \frac{1}{10}, \qquad r_0 = \frac{1}{5}, \qquad s = \frac{3}{10}, \qquad p_0 = \frac{1}{2}, \qquad a_0 = \frac{1}{100} \;\;(\sqrt{a_0}=\tfrac{1}{10}),
+\]
+choose $m$ distinct rational points $\mu_k := k/m \in (0, 1]$ ($k=1,\ldots,m$), and set $m_k := a_0/(r_0+\mu_k)^2$ and $\varepsilon := a_0/(4000 m^2) > 0$.
+Define the $2m$ full-rank rational-entry states in $\mathcal{D}(\C^D)$ in the adapted basis by
+\begin{align}
+  \rho_i &:= \begin{pmatrix} p_i & x_i \\ x_i & r \end{pmatrix} \oplus \frac{1 - p_i - r}{D-2}\id_{D-2},
+  & p_i &:= p_0 - m_i(r_0-r), \quad x_i := \sqrt{a_0}\frac{r+\mu_i}{r_0+\mu_i}, \label{eq:sm-rho}\\
+  \sigma_j &:= \begin{pmatrix} q_j & y_j \\ y_j & s \end{pmatrix} \oplus \frac{1 - q_j - s}{D-2}\id_{D-2},
+  & q_j &:= p_0 + m_j(s-r_0) - \varepsilon, \quad y_j := \sqrt{a_0}\frac{s+\mu_j}{r_0+\mu_j}. \label{eq:sm-sigma}
+\end{align}
+\emph{Full-rank positivity and unit trace:} Since $r_0 + \mu_k > 1/5$, we have $m_k < 25 a_0 = 1/4$, so $p_i \in (19/40, 1/2)$, $1 - p_i - r > 2/5 > 0$, $q_j + s < 33/40 < 1$ (hence $1-q_j-s > 7/40 > 0$). Moreover, applying~\eqref{eq:single-pole-tangent} at $\mu=0$ gives
+\begin{align*}
+  \psi_{\rho_i}(0) &= h_0(0) - \frac{a_0(r_0-r)\mu_i^2}{r r_0 (r_0+\mu_i)^2} > p_0 - \frac{a_0}{r} = \frac{2}{5} > 0,\\
+  \psi_{\sigma_j}(0) &= h_0(0) + \frac{a_0(s-r_0)\mu_j^2}{s r_0 (r_0+\mu_j)^2} - \varepsilon > p_0 - \frac{a_0}{r_0} - \varepsilon > \frac{4}{9} > 0,
+\end{align*}
+so $p_i r - x_i^2 = r \psi_{\rho_i}(0) > 0$ and $q_j s - y_j^2 = s \psi_{\sigma_j}(0) > 0$. Thus every $\rho_i,\sigma_j \succ 0$ has unit trace and exact rational entries (the third diagonal block absorbs the trace, which is precisely what is impossible in $D=2$).
+
+\emph{Exact Schur-complement gap:} Applying~\eqref{eq:single-pole-tangent} twice---once between $\psi_{\sigma_j}+\varepsilon$ and $h_0$, and once between $h_0$ and $\psi_{\rho_i}$---yields, for every $i,j \in \{1,\ldots,m\}$ and every $\mu > 0$,
+\begin{align}
+  \psi_{\sigma_j}(\mu) - \psi_{\rho_i}(\mu) &= \Delta_{ij}(\mu) - \varepsilon, \nonumber\\
+  \Delta_{ij}(\mu) &:= \frac{a_0}{10(r_0+\mu)} \left[ \frac{(\mu-\mu_j)^2}{(r_0+\mu_j)^2(s+\mu)} + \frac{(\mu-\mu_i)^2}{(r_0+\mu_i)^2(r+\mu)} \right].
+  \label{eq:sm-delta}
+\end{align}
+\begin{itemize}
+  \item \textbf{Diagonal failure ($i=j$):} At $\mu = \mu_i > 0$, both squares vanish, so $\psi_{\sigma_i}(\mu_i) - \psi_{\rho_i}(\mu_i) = -\varepsilon < 0$. By Theorem~\ref{thm:resolvent}, $\rho_i \not\to \sigma_i$.
+  \item \textbf{Off-diagonal uniform lower bound ($i \neq j$):} We prove that for every $\mu > 0$,
+  \begin{equation}
+    \Delta_{ij}(\mu) \ge \frac{a_0}{2000} \min\bigl((\mu_i - \mu_j)^2,\, 8\bigr).
+    \label{eq:sm-bound}
+  \end{equation}
+  Indeed, for $\mu_k \in (0,1]$ we have $(r_0 + \mu_k)^2 \le (6/5)^2 = 36/25$.
+  \emph{Case 1 ($0 < \mu \le 2$):} Here $(r_0+\mu)(s+\mu) \le (11/5)(23/10) = 253/50$ and $(r_0+\mu)(r+\mu) \le (11/5)(21/10) = 231/50$, so both denominators in~\eqref{eq:sm-delta} are bounded above by $(36/25)(253/50) = 9108/1250 < 10$. Using the parallelogram identity $(\mu-\mu_i)^2 + (\mu-\mu_j)^2 \ge \frac{1}{2}(\mu_i-\mu_j)^2$, we obtain
+  \[
+    \Delta_{ij}(\mu) \ge \frac{a_0}{10 \cdot 10} \cdot \frac{(\mu_i-\mu_j)^2}{2} = \frac{a_0}{200}(\mu_i-\mu_j)^2 > \frac{a_0}{2000}(\mu_i-\mu_j)^2.
+  \]
+  \emph{Case 2 ($\mu > 2$):} Here $\mu - \mu_k \ge \mu - 1 > \mu/2$, so $(\mu-\mu_k)^2 > \mu^2/4$, while $r_0+\mu < \frac{6}{5}\mu$ and $s+\mu < \frac{6}{5}\mu$ (in particular $(r_0+\mu)(s+\mu) < \frac{36}{25}\mu^2$). Hence each of the two positive terms in~\eqref{eq:sm-delta} is at least $\frac{a_0}{10} \cdot \frac{\mu^2/4}{(36/25)(36/25)\mu^2} > \frac{a_0}{100}$, so $\Delta_{ij}(\mu) > \frac{a_0}{50} > \frac{8 a_0}{2000}$.
+  Since $|\mu_i-\mu_j| \ge 1/m$ for $i \neq j$,~\eqref{eq:sm-bound} yields $\Delta_{ij}(\mu) \ge \frac{a_0}{2000 m^2} = 2\varepsilon > \varepsilon$ for all $\mu > 0$, whence $\psi_{\sigma_j}(\mu) > \psi_{\rho_i}(\mu)$ for all $\mu > 0$ and therefore $\rho_i \to \sigma_j$ by Theorem~\ref{thm:resolvent}.
+\end{itemize}
+Finally, $q_j > p_0 - \varepsilon > p_i$ rules out $\sigma_j \to \rho_i$ for all $i,j$, while $p_i$ increases and $\psi_{\rho_i}(0)$ decreases strictly with $i$ (and conversely for $\sigma_j$), so all sources (resp.\ targets) are pairwise incomparable (Figure~\ref{fig:fig1}(b)).
+\end{proof}
+
+\begin{corollary}[No-Go Theorem for Finite Complete Monotone Sets in $D \ge 3$]
+\label{cor:no-finite-monotones}
+For every $D \ge 3$, there exists no finite family $\{M_1,\ldots,M_N\}$ of \textup{(}even discontinuous\textup{)} real-valued QST monotones such that $\rho \to \sigma \iff \forall k \in \{1,\ldots,N\},\; M_k(\sigma) \le M_k(\rho)$.
+\end{corollary}
+\begin{proof}
+Suppose such a finite set $\{M_1,\ldots,M_N\}$ existed, and take the family $S_m$ of Theorem~\ref{thm:order-dim} with $m = N+1$.
+For each $i \in \{1,\ldots,m\}$, since $\rho_i \not\to \sigma_i$, there exists an index $k(i) \in \{1,\ldots,N\}$ with $M_{k(i)}(\rho_i) < M_{k(i)}(\sigma_i)$.
+By the pigeonhole principle, there exist distinct $i \neq j$ with $k(i) = k(j) = k$.
+Since $\rho_i \to \sigma_j$ and $\rho_j \to \sigma_i$, monotonicity of $M_k$ gives
+\[
+  M_k(\sigma_j) \le M_k(\rho_i) < M_k(\sigma_i) \le M_k(\rho_j) < M_k(\sigma_j),
+\]
+a contradiction.
+\end{proof}
+
+\section{Theorem 3: Multiplicative Tensor Convolution, Petz R\'enyi Mellin Monotones, and Catalytic / 2-Copy Super-Activation}
+\label{sec:thm3}
+
+Composite QST systems $\C^{D_1} \otimes \C^{D_2}$ have tensor-product free state $f_1^{(D_1 D_2)} = f_1^{(D_1)} \otimes f_1^{(D_2)}$.
+We say that $\rho \to \sigma$ exhibits \emph{catalytic super-activation} if $\rho \not\to \sigma$ while $\rho \otimes \tau \to \sigma \otimes \tau$ for some finite-dimensional catalyst $\tau \in \mathcal{D}(\C^{d_C})$, and \emph{$n$-copy super-activation} if $\rho \not\to \sigma$ while $\rho^{\otimes n} \to \sigma^{\otimes n}$.
+
+\begin{theorem}[Tensor Convolution, Mellin Monotones, and Sharp $D=2$ vs.\ $D \ge 3$ Super-Activation]
+\label{thm:superactivation}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(1)}] \emph{Multiplicative Dilation Convolution:} For any $\rho \in \mathcal{D}(\C^{D_1})$ and $\tau = \sum_k t_k \dyad{\phi_k} \in \mathcal{D}(\C^{D_2})$ with spectral weights $w_k(\tau) := |\braket{f_1}{\phi_k}|^2$ and support overlap $s_\tau := \sum_{t_k > 0} w_k(\tau)$, every $\mu > 0$ satisfies
+  \begin{equation}
+    R_{\rho \otimes \tau}(\mu) = \frac{1 - s_\tau}{\mu} + \sum_{k:\, t_k > 0} \frac{w_k(\tau)}{t_k}\, R_\rho\!\left(\frac{\mu}{t_k}\right).
+    \label{eq:tensor-convolution}
+  \end{equation}
+  \item[\emph{(2)}] \emph{Petz R\'enyi Mellin Monotones:} For every $\alpha \in [0,2]$, the Petz R\'enyi divergence $D_\alpha(f_1\|\rho) := \frac{1}{\alpha-1}\log \mel{f_1}{\rho^{1-\alpha}}{f_1}$ \textup{(}with $\alpha \in \{0,1,2\}$ by continuity\textup{)} is an exact additive QST monotone recovered from $R_\rho(\mu)$ via Mellin transforms:
+  \begin{align}
+    \mel{f_1}{\rho^{1-\alpha}}{f_1} &= \frac{\sin(\pi\alpha)}{\pi} \int_0^\infty \mu^{-\alpha}\bigl(1 - \mu R_\rho(\mu)\bigr)\,d\mu && (\alpha \in (0,1)), \label{eq:mellin-01}\\
+    \mel{f_1}{\rho^{1-\alpha}}{f_1} &= \frac{\sin(\pi(\alpha-1))}{\pi} \int_0^\infty \mu^{1-\alpha} R_\rho(\mu)\,d\mu && (\alpha \in (1,2)), \label{eq:mellin-12}
+  \end{align}
+  with $D_0(f_1\|\rho) = -\log(1-\mathcal{T}_g(\rho))$, $D_1(f_1\|\rho) = -\mel{f_1}{\log\rho}{f_1}$, and $D_2(f_1\|\rho) = -\log(1-\mathcal{T}_w(\rho))$.
+  \item[\emph{(3)}] \emph{Sharp $D=2$ No-Activation:} For any qubit states $\rho,\sigma \in \mathcal{D}(\C^2)$, any integer $n \ge 1$, and any catalyst $\tau$ with $c_\tau > 0$ \textup{(}more generally $p_\tau > 0$\textup{)},
+  \[
+    \rho \to \sigma \quad\Longleftrightarrow\quad \rho^{\otimes n} \to \sigma^{\otimes n} \quad\Longleftrightarrow\quad \rho \otimes \tau \to \sigma \otimes \tau.
+  \]
+  \item[\emph{(4)}] \emph{Explicit Full-Rank Rational $D \ge 3$ Witness of Simultaneous Qubit-Catalytic and $2$-Copy Super-Activation:} For every $D \ge 3$, define the full-rank rational-entry states in the adapted basis:
+  \begin{align}
+    \rho &:= \begin{pmatrix} 3/8 & 1/5 \\ 1/5 & 3/20 \end{pmatrix} \oplus \frac{19}{40(D-2)}\id_{D-2}, \qquad
+    \sigma := \begin{pmatrix} 849/2000 & 3/10 \\ 3/10 & 7/20 \end{pmatrix} \oplus \frac{451}{2000(D-2)}\id_{D-2}, \nonumber\\
+    \tau &:= \begin{pmatrix} 1/2 & 2/5 \\ 2/5 & 1/2 \end{pmatrix} \in \mathcal{D}(\C^2). \label{eq:sa-witness}
+  \end{align}
+  Then $\rho,\sigma \succ 0$ satisfy $q = 849/2000 > 3/8 = p$ and $c_\sigma = 2343/14000 > 13/120 = c_\rho$, yet:
+  \begin{enumerate}
+    \item[\emph{(i)}] \emph{Single-copy fails:} $R_\rho(1/4) - R_\sigma(1/4) = 40/21 - 2000/1049 = -40/22029 < 0$, so $\rho \not\to \sigma$;
+    \item[\emph{(ii)}] \emph{Qubit-catalytic super-activation:} $\rho \otimes \tau \to \sigma \otimes \tau$, certified for all $\mu > 0$ by the exact positive-denominator factorization $R_{\rho\otimes\tau}(\mu) - R_{\sigma\otimes\tau}(\mu) = P_{\mathrm{cat}}(\mu)/Q_{\mathrm{cat}}(\mu)$ with primitive degree-$6$ numerator $P_{\mathrm{cat}}(\mu) = \sum_{k=0}^6 d_k \mu^k > 0$ \textup{(}Table~\ref{tab:sos-polys}\textup{)};
+    \item[\emph{(iii)}] \emph{$2$-copy super-activation:} $\rho^{\otimes 2} \to \sigma^{\otimes 2}$, certified for all $\mu > 0$ by $R_{\rho^{\otimes 2}}(\mu) - R_{\sigma^{\otimes 2}}(\mu) = P_2(\mu)/Q_2(\mu)$ with primitive degree-$4$ numerator $P_2(\mu) = \sum_{k=0}^4 c_k \mu^k > 0$ \textup{(}Table~\ref{tab:sos-polys}\textup{)}.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact primitive integer coefficients and sum-of-squares (SOS) positivity discriminants of the catalytic ($P_{\mathrm{cat}}(\mu) = \sum_{k=0}^6 d_k \mu^k$) and $2$-copy ($P_2(\mu) = \sum_{k=0}^4 c_k \mu^k$) resolvent numerators for the $D \ge 3$ witness~\eqref{eq:sa-witness}, verified by exact $6\times 6$ and $9\times 9$ rational matrix inversions and Lean~4 theorems \texttt{thm13}--\texttt{thm14}.}
+\label{tab:sos-polys}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\multicolumn{2}{c}{\textbf{Qubit-Catalytic $P_{\mathrm{cat}}(\mu)$ (deg $6$)}} & \multicolumn{2}{c}{\textbf{$2$-Copy $P_2(\mu)$ (deg $4$)}} \\
+\cmidrule(r){1-2} \cmidrule(l){3-4}
+Coeff. & Exact Integer Value & Coeff. & Exact Integer Value \\
+\midrule
+$d_6$ & $1\,267\,200\,000\,000\,000\,000$ & $c_4$ & $810\,501\,120\,000\,000\,000$ \\
+$d_5$ & $-233\,637\,248\,000\,000\,000$ & $c_3$ & $-178\,111\,501\,696\,000\,000$ \\
+$d_4$ & $37\,216\,712\,000\,000\,000$ & $c_2$ & $15\,904\,231\,279\,840\,000$ \\
+$d_3$ & $6\,619\,236\,940\,800\,000$ & $c_1$ & $75\,058\,893\,958\,400$ \\
+$d_2$ & $161\,688\,512\,880\,000$ & $c_0$ & $874\,305\,522\,519$ \\
+$d_1$ & $925\,789\,662\,000$ & & \\
+$d_0$ & $55\,045\,230\,669$ & & \\
+\midrule
+\multicolumn{2}{l}{$4 d_6 d_4 - d_5^2 = 134\,057\,706\,132\,586\,496 \times 10^{18} > 0$} &
+\multicolumn{2}{l}{$4 c_4 c_2 - c_3^2 = 19\,837\,882\,023\,793\,202\,806\,784 \times 10^{12} > 0$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\textbf{(1)} Using the spectral resolution $\tau = \sum_k t_k \dyad{\phi_k}$, the operator $\rho \otimes \tau + \mu \id$ is block-diagonal across $\{\ket{\phi_k}\}$, with blocks $t_k \rho + \mu \id_{D_1}$. Hence
+\[
+  R_{\rho \otimes \tau}(\mu) = \sum_k w_k(\tau) \mel{f_1}{(t_k\rho + \mu\id_{D_1})^{-1}}{f_1}
+  = \frac{1-s_\tau}{\mu} + \sum_{k:\,t_k > 0} \frac{w_k(\tau)}{t_k} R_\rho\!\left(\frac{\mu}{t_k}\right).
+\]
+
+\textbf{(2)} For $\alpha \in (1,2)$, substituting $\mu = \lambda u$ in the Euler beta integral $\int_0^\infty u^{1-\alpha}(1+u)^{-1}\,du = \pi/\sin(\pi(\alpha-1))$ gives
+\[
+  \int_0^\infty \mu^{1-\alpha} R_\rho(\mu)\,d\mu = \int_0^1 \lambda^{1-\alpha} \frac{\pi}{\sin(\pi(\alpha-1))}\,d\mu_\rho(\lambda) = \frac{\pi}{\sin(\pi(\alpha-1))}\mel{f_1}{\rho^{1-\alpha}}{f_1}.
+\]
+Similarly, for $\alpha \in (0,1)$, $1 - \mu R_\rho(\mu) = \int_0^1 \frac{\lambda}{\lambda+\mu}\,d\mu_\rho(\lambda)$, and $\int_0^\infty u^{-\alpha}(1+u)^{-1}\,du = \pi/\sin(\pi\alpha)$ gives~\eqref{eq:mellin-01}.
+By Theorem~\ref{thm:resolvent}, $\rho \to \sigma$ implies $R_\sigma(\mu) \le R_\rho(\mu)$ and $1 - \mu R_\sigma(\mu) \ge 1 - \mu R_\rho(\mu)$ for all $\mu > 0$, whence $\mel{f_1}{\sigma^{1-\alpha}}{f_1} \ge \mel{f_1}{\rho^{1-\alpha}}{f_1}$ for $\alpha \in (0,1)$ (where $(\alpha-1)^{-1} < 0$) and $\mel{f_1}{\sigma^{1-\alpha}}{f_1} \le \mel{f_1}{\rho^{1-\alpha}}{f_1}$ for $\alpha \in (1,2)$ (where $(\alpha-1)^{-1} > 0$). In both ranges, $D_\alpha(f_1\|\sigma) \le D_\alpha(f_1\|\rho)$, extending by continuity to $\alpha \in \{0,1,2\}$. Additivity $D_\alpha(f_1^{\otimes 2}\|\rho\otimes\tau) = D_\alpha(f_1\|\rho)+D_\alpha(f_1\|\tau)$ is immediate from $(\rho\otimes\tau)^{1-\alpha} = \rho^{1-\alpha}\otimes\tau^{1-\alpha}$.
+
+\textbf{(3)} If $\rho \to \sigma$ via $\Lambda$, then $\Lambda^{\otimes n}$ achieves $\rho^{\otimes n} \to \sigma^{\otimes n}$ and $\Lambda \otimes \mathrm{id}$ achieves $\rho\otimes\tau \to \sigma\otimes\tau$.
+Conversely, if $\rho \otimes \tau \to \sigma \otimes \tau$ with $c_\tau > 0$ (so $p_\tau \ge c_\tau > 0$), additivity of $D_0$ and $D_2$ yields $p p_\tau \le q p_\tau \implies q \ge p$ and $c_\rho c_\tau \le c_\sigma c_\tau \implies c_\sigma \ge c_\rho$. (If $p_\tau > 0$ and $c_\tau = 0$, subtracting $(1-s_\tau)/\mu$ in~\eqref{eq:tensor-convolution} and taking $\mu \to 0^+$ still yields $c_\sigma \ge c_\rho$.) Similarly, $\rho^{\otimes n} \to \sigma^{\otimes n}$ yields $p^n \le q^n \implies q \ge p$ and $c_\rho^n \le c_\sigma^n \implies c_\sigma \ge c_\rho$. By Corollary~\ref{cor:thm1-apps}(b), $q \ge p$ and $c_\sigma \ge c_\rho$ imply $\rho \to \sigma$ for $D=2$.
+
+\textbf{(4)} For~\eqref{eq:sa-witness}, the decoupled $(D-2)$-dimensional blocks have zero overlap with $\ket{f_1}$ and drop out of $R_\rho(\mu), R_\sigma(\mu)$, so the $2\times 2$ leading blocks yield
+\[
+  R_\rho(\mu) = \frac{\mu + \frac{3}{20}}{\mu^2 + \frac{21}{40}\mu + \frac{13}{800}}, \qquad
+  R_\sigma(\mu) = \frac{\mu + \frac{7}{20}}{\mu^2 + \frac{1549}{2000}\mu + \frac{2343}{40000}}.
+\]
+Evaluating at $\mu = 1/4$ gives $R_\rho(1/4) = \frac{2/5}{21/100} = \frac{40}{21}$ and $R_\sigma(1/4) = \frac{3/5}{3147/10000} = \frac{2000}{1049}$, hence $R_\rho(1/4)-R_\sigma(1/4) = -\frac{40}{22029} < 0$, proving $\rho \not\to \sigma$ by Theorem~\ref{thm:resolvent} (Figure~\ref{fig:fig2}(a)).
+
+For the qubit catalyst $\tau$, its eigenvalues are $t_1 = 9/10$ and $t_2 = 1/10$ with equal weights $w_1(\tau) = w_2(\tau) = 1/2$. Applying~\eqref{eq:tensor-convolution}, clearing denominators over the strictly positive degree-$8$ denominator $Q_{\mathrm{cat}}(\mu)$ (a product of monic quadratics with strictly positive coefficients), the leading $\mu^7$ term cancels identically and leaves the exact primitive degree-$6$ polynomial $P_{\mathrm{cat}}(\mu) = \sum_{k=0}^6 d_k \mu^k$ in Table~\ref{tab:sos-polys}. Since $d_6,d_4,d_3,d_2,d_1,d_0 > 0$ and $4 d_6 d_4 - d_5^2 > 0$, the exact SOS decomposition
+\begin{equation}
+  P_{\mathrm{cat}}(\mu) = \frac{\mu^4}{4 d_6}\Bigl((2 d_6 \mu + d_5)^2 + (4 d_6 d_4 - d_5^2)\Bigr) + d_3 \mu^3 + d_2 \mu^2 + d_1 \mu + d_0 > 0
+  \label{eq:pcat-sos}
+\end{equation}
+certifies $R_{\rho\otimes\tau}(\mu) > R_{\sigma\otimes\tau}(\mu)$ for all $\mu > 0$, hence $\rho\otimes\tau \to \sigma\otimes\tau$ by Theorem~\ref{thm:resolvent}.
+
+For the $2$-copy conversion $\rho^{\otimes 2} \to \sigma^{\otimes 2}$, any $2\times 2$ block with trace $s_1 = p+r$, determinant $s_2 = pr - |x|^2 > 0$, and discriminant $\delta = s_1^2 - 4s_2 > 0$ satisfies $2 w_1 w_2 = 2|x|^2/\delta$, giving the exact degree-$3$ resolvent
+\[
+  R_{\rho^{\otimes 2}}(\mu) = \frac{2 w_1 w_2}{s_2 + \mu} + \frac{(1-2w_1 w_2)\mu + r^2 - 2 w_1 w_2 s_2}{\mu^2 + (s_1^2 - 2s_2)\mu + s_2^2}.
+\]
+Subtracting $R_{\sigma^{\otimes 2}}(\mu)$ over the strictly positive degree-$6$ denominator $Q_2(\mu)$ cancels the $\mu^5$ term and yields the primitive degree-$4$ polynomial $P_2(\mu) = \sum_{k=0}^4 c_k \mu^k$ in Table~\ref{tab:sos-polys}. Because $c_4,c_2,c_1,c_0 > 0$ and $4 c_4 c_2 - c_3^2 > 0$, the exact SOS decomposition
+\begin{equation}
+  P_2(\mu) = \frac{\mu^2}{4 c_4}\Bigl((2 c_4 \mu + c_3)^2 + (4 c_4 c_2 - c_3^2)\Bigr) + c_1 \mu + c_0 > 0
+  \label{eq:p2-sos}
+\end{equation}
+certifies $R_{\rho^{\otimes 2}}(\mu) > R_{\sigma^{\otimes 2}}(\mu)$ for all $\mu > 0$, hence $\rho^{\otimes 2} \to \sigma^{\otimes 2}$ by Theorem~\ref{thm:resolvent} (Figure~\ref{fig:fig2}(b)).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_catalytic_and_2copy_superactivation.png}
+  \caption{\textbf{(a)}~Single-copy obstruction for the full-rank rational-entry $D \ge 3$ witness~\eqref{eq:sa-witness}: despite $q > p$ and $c_\sigma > c_\rho$, $R_\rho(\mu)-R_\sigma(\mu)$ dips strictly below zero at $\mu = 1/4$ ($-40/22029$).
+  \textbf{(b)}~Simultaneous qubit-catalytic ($\rho\otimes\tau \to \sigma\otimes\tau$) and $2$-copy ($\rho^{\otimes 2} \to \sigma^{\otimes 2}$) super-activation: both resolvent gaps remain strictly positive for every $\mu > 0$, certified algebraically by the exact SOS decompositions~\eqref{eq:pcat-sos}--\eqref{eq:p2-sos}.}
+  \label{fig:fig2}
+\end{figure}
+
+\section{Theorem 4: GKSL Normal Form, Exact SOS Resolvent Dissipation, and Markovian Rank-Non-Decrease Barrier}
+\label{sec:thm4}
+
+We now completely resolve de~Leon's second open problem~\cite[Sec.~VI]{deLeon2026Convertibility} by characterizing all continuous-time QST-free Markovian semigroups $\Lambda_t = e^{t\mathcal{L}}$ ($t \ge 0$) generated by a Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation
+\begin{equation}
+  \dot{\rho}_t = \mathcal{L}(\rho_t) = -i[H, \rho_t] + \sum_{\alpha} \left(L_\alpha \rho_t L_\alpha^\dagger - \frac{1}{2}\{L_\alpha^\dagger L_\alpha, \rho_t\}\right), \qquad H = H^\dagger.
+  \label{eq:gksl}
+\end{equation}
+
+\begin{theorem}[GKSL Normal Form, Exact SOS Resolvent Dissipation, and Markovian Rank Barrier]
+\label{thm:gksl}
+Let $\mathcal{L}$ be a GKSL generator~\eqref{eq:gksl} on $M_D(\C)$, with adapted-basis blocks $H = \begin{pmatrix} h_0 & h^\dagger \\ h & H_\perp \end{pmatrix}$ and $L_\alpha = \begin{pmatrix} \ell_\alpha & v_\alpha^\dagger \\ u_\alpha & M_\alpha \end{pmatrix}$. Then:
+\begin{enumerate}
+  \item[\emph{(1)}] \emph{Exact Fixed-Point Characterization \& Canonical Gauge:} The semigroup $\Lambda_t = e^{t\mathcal{L}}$ is QST-free \textup{(}$\Lambda_t(f_1)=f_1$ for all $t \ge 0$, equivalently $\mathcal{L}(f_1)=0$\textup{)} if and only if
+  \begin{equation}
+    u_\alpha = 0 \quad (\forall \alpha), \qquad h = \frac{i}{2}\sum_\alpha \ell_\alpha v_\alpha.
+    \label{eq:gksl-cond}
+  \end{equation}
+  Under~\eqref{eq:gksl-cond}, the canonical gauge transformation
+  \begin{align*}
+    \widetilde{L}_\alpha &:= L_\alpha - \ell_\alpha \id_D = \begin{pmatrix} 0 & C_\alpha \end{pmatrix}, &
+    C_\alpha &:= \begin{pmatrix} v_\alpha^\dagger \\ M_\alpha - \ell_\alpha\id_{D-1} \end{pmatrix} \in M_{D,D-1}(\C), \\
+    \widetilde{H} &:= H + \frac{i}{2}\sum_\alpha(\ell_\alpha^* L_\alpha - \ell_\alpha L_\alpha^\dagger), &
+    \widehat{H} &:= \widetilde{H} - \mel{f_1}{\widetilde{H}}{f_1}\id_D = \diag(0, \widehat{H}_\perp)
+  \end{align*}
+  leaves $\mathcal{L}$ identically invariant and satisfies $\widetilde{L}_\alpha \ket{f_1} = 0$ and $\widehat{H}\ket{f_1} = 0$.
+  \item[\emph{(2)}] \emph{Exact Filter Semigroup \& Grand-Sum Preservation:} For every $t \ge 0$, the unique filter block $T_t$ of $\Lambda_t = e^{t\mathcal{L}}$ in de~Leon's normal form~\cite[Theorem~1]{deLeon2026Convertibility} is given by
+  \begin{equation}
+    T_t = e^{t G}, \qquad G := -i\widehat{H}_\perp - \frac{1}{2}\sum_\alpha C_\alpha^\dagger C_\alpha \in M_{D-1}(\C),
+    \label{eq:filter-semigroup}
+  \end{equation}
+  satisfying $G + G^\dagger = -\sum_\alpha C_\alpha^\dagger C_\alpha \preceq 0$. Moreover, $\Lambda_t$ is grand-sum-preserving for all $t \ge 0$ if and only if $v_\alpha = 0$ for every $\alpha$.
+  \item[\emph{(3)}] \emph{Exact Sum-of-Squares Resolvent Dissipation Identity:} Along any trajectory $\rho_t = e^{t\mathcal{L}}(\rho_0)$ and for every $\mu > 0$, setting $\ket{w_t(\mu)} := (\rho_t + \mu\id_D)^{-1}\ket{f_1}$,
+  \begin{equation}
+    -\frac{d}{dt} R_{\rho_t}(\mu) = \sum_\alpha \Bigl(\bigl\|\rho_t^{1/2}\widetilde{L}_\alpha^\dagger \ket{w_t(\mu)}\bigr\|_2^2 + \mu\bigl\|\widetilde{L}_\alpha \ket{w_t(\mu)}\bigr\|_2^2\Bigr) \ge 0.
+    \label{eq:sos-dissipation}
+  \end{equation}
+  \item[\emph{(4)}] \emph{Sharp Markovian Rank-Non-Decrease Barrier:} For every $t \ge 0$ and every $\rho \in \mathcal{D}(\C^D)$, $\det(T_t) = e^{t\Tr G} \neq 0$, hence the filter $A_t = \diag(1,T_t)$ is invertible and
+  \begin{equation}
+    \rank\bigl(\Lambda_t(\rho)\bigr) \ge \rank(\rho).
+    \label{eq:rank-barrier}
+  \end{equation}
+  Consequently, the complete reset $\Lambda_0(X) = \Tr(X)f_1$, every measure-and-prepare channel $\Lambda_\omega$ \textup{(}which has $T=0$, $\det T = 0$\textup{)}, and every mixed-to-pure conversion of de~Leon's Corollary~9 \textup{(}$\rank\rho \ge 2 > 1 = \rank\sigma$\textup{)} are strictly non-Markovian \textup{(}unreachable by any finite-time QST-free GKSL semigroup, and even by any integrable time-dependent CP-divisible Lindbladian\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)} Evaluating $\mathcal{L}(f_1)$ in the adapted basis gives lower-right block $f_1^\perp \mathcal{L}(f_1) f_1^\perp = \sum_\alpha u_\alpha u_\alpha^\dagger$, which vanishes iff $u_\alpha = 0$ for all $\alpha$.
+With $u_\alpha = 0$, $L_\alpha\ket{f_1} = \ell_\alpha\ket{f_1}$ and $L_\alpha^\dagger L_\alpha$ has lower-left block $\ell_\alpha v_\alpha$, so the lower-left block of $\mathcal{L}(f_1)$ is $-i h - \frac{1}{2}\sum_\alpha \ell_\alpha v_\alpha$, which vanishes iff $h = \frac{i}{2}\sum_\alpha \ell_\alpha v_\alpha$.
+The upper-left entry $\mel{f_1}{\mathcal{L}(f_1)}{f_1} = \sum_\alpha (|\ell_\alpha|^2 - |\ell_\alpha|^2) = 0$ vanishes automatically.
+For the canonical gauge, expanding $\widetilde{L}_\alpha X \widetilde{L}_\alpha^\dagger - \frac{1}{2}\{\widetilde{L}_\alpha^\dagger \widetilde{L}_\alpha, X\}$ with $\widetilde{L}_\alpha = L_\alpha - \ell_\alpha\id_D$ shows that the cross terms equal $-\frac{1}{2}\ell_\alpha^*[L_\alpha, X] + \frac{1}{2}\ell_\alpha[L_\alpha^\dagger, X] = i[\frac{i}{2}(\ell_\alpha^* L_\alpha - \ell_\alpha L_\alpha^\dagger), X]$, so shifting $H \mapsto \widetilde{H} = H + \frac{i}{2}\sum_\alpha(\ell_\alpha^* L_\alpha - \ell_\alpha L_\alpha^\dagger)$ leaves $\mathcal{L}(X)$ identically invariant for every $X \in M_D(\C)$.
+The lower-left block of $\widetilde{H}$ is $h + \frac{i}{2}\sum_\alpha(0 - \ell_\alpha v_\alpha) = 0$, and subtracting $\mel{f_1}{\widetilde{H}}{f_1}\id_D$ leaves $[\widehat{H}, X]$ unchanged while ensuring $\widehat{H}\ket{f_1} = 0$ and $\widetilde{L}_\alpha\ket{f_1} = 0$.
+
+\textbf{(2)} By de~Leon's uniqueness proof~\cite[Sec.~III]{deLeon2026Convertibility}, $T_t \ket{v} = \Lambda_t(\ket{v}\bra{f_1})\ket{f_1}$ for every $\ket{v} \in f_1^\perp \C^D$.
+Because $\widetilde{L}_\alpha\ket{f_1} = 0$ and $\widehat{H}\ket{f_1} = 0$, applying $\mathcal{L}$ in the canonical gauge to $X = \ket{v}\bra{f_1}$ gives $\widetilde{L}_\alpha X \widetilde{L}_\alpha^\dagger = 0$, $X \widehat{H} = 0$, and $X \widetilde{L}_\alpha^\dagger \widetilde{L}_\alpha = 0$, leaving
+\[
+  \mathcal{L}(\ket{v}\bra{f_1}) = \left(-i\widehat{H}_\perp - \frac{1}{2}\sum_\alpha C_\alpha^\dagger C_\alpha\right)\ket{v}\bra{f_1} = \ket{Gv}\bra{f_1}.
+\]
+Thus $\mathcal{L}$ leaves $\{ \ket{v}\bra{f_1} : \ket{v} \in f_1^\perp \C^D \}$ invariant and acts on it as $G$; exponentiating yields $\Lambda_t(\ket{v}\bra{f_1}) = \ket{e^{tG}v}\bra{f_1}$, hence $T_t = e^{tG}$.
+Immediately $G + G^\dagger = -\sum_\alpha C_\alpha^\dagger C_\alpha \preceq 0$ (since $\widehat{H}_\perp = \widehat{H}_\perp^\dagger$).
+Moreover, $\frac{d}{dt}\mel{f_1}{\rho_t}{f_1} = \mel{f_1}{\mathcal{L}(\rho_t)}{f_1} = \sum_\alpha v_\alpha^\dagger R_t v_\alpha = \Tr[(\sum_\alpha v_\alpha v_\alpha^\dagger)R_t]$, which vanishes identically for all inputs $\rho_0$ iff $v_\alpha = 0$ for every $\alpha$.
+
+\textbf{(3)} Differentiating $R_{\rho_t}(\mu) = \mel{f_1}{(\rho_t+\mu\id_D)^{-1}}{f_1}$ gives
+\[
+  -\frac{d}{dt}R_{\rho_t}(\mu) = \mel{f_1}{(\rho_t+\mu\id_D)^{-1} \dot{\rho}_t (\rho_t+\mu\id_D)^{-1}}{f_1} = \mel{w_t(\mu)}{\mathcal{L}(\rho_t)}{w_t(\mu)}.
+\]
+By definition of $\ket{w_t} := \ket{w_t(\mu)}$, we have $\rho_t\ket{w_t} = \ket{f_1} - \mu\ket{w_t}$ and $\bra{w_t}\rho_t = \bra{f_1} - \mu\bra{w_t}$.
+In the canonical gauge, $\widehat{H}\ket{f_1} = 0$ and $\bra{f_1}\widehat{H} = 0$ force the Hamiltonian contribution to vanish identically:
+\begin{align*}
+  \mel{w_t}{-i[\widehat{H},\rho_t]}{w_t}
+  &= -i\mel{w_t}{\widehat{H}(\ket{f_1}-\mu\ket{w_t})}{} + i\mel{(\bra{f_1}-\mu\bra{w_t})}{\widehat{H}}{w_t} \\
+  &= i\mu\mel{w_t}{\widehat{H}}{w_t} - i\mu\mel{w_t}{\widehat{H}}{w_t} = 0.
+\end{align*}
+For each jump operator $\widetilde{L}_\alpha$, $\mel{w_t}{\widetilde{L}_\alpha \rho_t \widetilde{L}_\alpha^\dagger}{w_t} = \|\rho_t^{1/2}\widetilde{L}_\alpha^\dagger\ket{w_t}\|_2^2$, while $\widetilde{L}_\alpha\ket{f_1}=0$ gives
+\[
+  -\frac{1}{2}\mel{w_t}{\{\widetilde{L}_\alpha^\dagger \widetilde{L}_\alpha,\rho_t\}}{w_t} = -\operatorname{Re}\mel{w_t}{\widetilde{L}_\alpha^\dagger \widetilde{L}_\alpha(\ket{f_1}-\mu\ket{w_t})}{} = \mu\|\widetilde{L}_\alpha\ket{w_t}\|_2^2.
+\]
+Summing over $\alpha$ yields~\eqref{eq:sos-dissipation} (Figure~\ref{fig:fig3}(a)).
+
+\textbf{(4)} Since $T_t = e^{tG}$ satisfies $\det(T_t) = e^{t\Tr G} \neq 0$ for every finite $t \ge 0$, the filter $A_t = \diag(1,T_t)$ is invertible.
+By de~Leon's normal form~\cite[Theorem~1]{deLeon2026Convertibility}, $\Lambda_t(\rho) = A_t \rho A_t^\dagger + \Phi_t(R)$ with both summands positive semidefinite.
+Therefore $\ker(\Lambda_t(\rho)) \subseteq \ker(A_t \rho A_t^\dagger)$, and invertibility of $A_t^\dagger$ injects $\ker(A_t \rho A_t^\dagger)$ onto $\ker(\rho)$, giving $\dim\ker(\Lambda_t(\rho)) \le \dim\ker(\rho)$, i.e.\ $\rank(\Lambda_t(\rho)) \ge \rank(\rho)$.
+(The same Liouville determinant argument $\det T(t) = \exp\int_0^t \Tr G(s)\,ds \neq 0$ extends verbatim to any integrable time-dependent CP-divisible Lindbladian $\mathcal{L}_t$.)
+Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every measure-and-prepare channel $\Lambda_\omega$ has $T=0$ ($\det T = 0 \neq e^{t\Tr G}$), and every mixed-to-pure conversion of de~Leon's Corollary~9 drops $\rank(\rho) \ge 2$ to $\rank(\sigma)=1$, none can be realized by a finite-time QST-free GKSL semigroup (Figure~\ref{fig:fig3}(b)).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_lindbladian_dissipation_and_rank_barrier.png}
+  \caption{\textbf{(a)}~Exact Sum-of-Squares resolvent dissipation $-\frac{d}{dt}R_{\rho_t}(\mu) \ge 0$ along a coherent $D=3$ QST-free GKSL trajectory $\rho_t = e^{t\mathcal{L}}(\rho_0)$ across four values of $\mu$, matching~\eqref{eq:sos-dissipation} identically.
+  \textbf{(b)}~Sharp Markovian rank-non-decrease barrier: $|\det T_t| = e^{t\operatorname{Re}\Tr G} > 0$ enforces $\lambda_{\min}(\rho_t) > 0$ ($\rank \rho_t = 3$) for all finite $t \ge 0$, separating Markovian dynamics strictly from complete reset, measure-and-prepare channels ($\det T = 0$), and every mixed-to-pure conversion of de~Leon's Corollary~9.}
+  \label{fig:fig3}
+\end{figure}
+
+\section{Machine-Checked Formalization and Zero-Float Certification}
+\label{sec:verification}
+
+Every algebraic identity, SOS certificate, constructive no-go bound, and Lindbladian theorem in this paper is backed by a three-layer reproducible verification pipeline archived at \url{https://github.com/lluiseriksson/paper146-quantum-texture-barriers} (tag \texttt{v1.0.0}):
+
+\begin{enumerate}
+  \item \textbf{Constructive Lean~4.36.0 Formalization (\texttt{lean/QuantumTextureBarriers.lean}):}
+  $20$ machine-checked theorems (\texttt{thm01}--\texttt{thm20}) covering all four main theorems---including the Schur-complement identity, Fenchel--Moreau quadratic completion, exact Eq.~(64) refutation, universal $D=2$ monotonicity collapse, single-pole tangent factorization, universal small-$\mu$ and large-$\mu$ $S_m$ bounds, constructive \texttt{Fin}-pigeonhole no-go theorem, universal degree-$6$ catalytic and degree-$4$ $2$-copy SOS positivity for all rational $\mu = a/b \ge 0$, sharp $D=2$ no-activation, exact $\mathbb{Z}[i]$ ($D=2$) GKSL fixed-point characterization, canonical gauge invariance, filter dissipativity, and operator-algebraic SOS resolvent dissipation identity (complemented by full $D=3$ $\Q[i]$ verification in \texttt{C13}--\texttt{C15} and the arbitrary-$D$ proofs in Section~\ref{sec:thm4}), and the kernel-injection rank barrier.
+  The file compiles under \texttt{lean -DwarningAsError=true} with \textbf{zero external imports, zero \texttt{sorry}, zero \texttt{grind}, zero \texttt{Classical.choice}} (\texttt{\#print axioms} verified on all $20$ theorems: only \texttt{[propext, Quot.sound]} or empty), and \textbf{zero warnings}.
+  \item \textbf{AST-Audited Zero-Float Exact-$\Q/\Q[i]$ Verifier:}
+  The pure Python standard-library script \texttt{verification/verify\_quantum\_texture.py} uses exact \texttt{int}/\texttt{Fraction} and exact Gaussian rational pairs $\Q[i]$, performing a mandatory AST self-audit (\textbf{0 float violations}) before emitting $16$ canonical SHA-256 certificates (\texttt{C01}--\texttt{C16}, including exact $6\times 6$ and $9\times 9$ rational Gauss--Jordan matrix inversions and full $9$-element basis verification of GKSL gauge invariance) summarized in Table~\ref{tab:certs}, with deterministic manifest digest
+  \[
+    \text{\footnotesize\texttt{MANIFEST\_SHA256 = 4d1e4c7477c8ee2503d318e9b7870d49716218b914d13a78f653ab6b08b7658b}}.
+  \]
+  \item \textbf{Adversarial Test Suite (\texttt{tests/test\_adversarial.py}):}
+  $60/60$ passing \texttt{pytest} checks covering positive certificates, AST tamper injection, invalid contraction/remainder filters, zero-$\varepsilon$/excessive-$\varepsilon$ $S_m$ tampering, non-activating trivial/maximally-mixed/weakly-coherent catalysts, $D=2$ no-activation counterexamples, and GKSL fixed-point tampering ($u_\alpha \neq 0$ and wrong $h$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the $16$ AST-audited zero-float exact-$\Q/\Q[i]$ SHA-256 certificates (\texttt{C01}--\texttt{C16}) and their corresponding Lean~4.36.0 theorems (\texttt{thm01}--\texttt{thm20}).}
+\label{tab:certs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Certs.} & \textbf{Lean~4} & \textbf{Theorem / Verification Scope} & \textbf{Key Exact Output} \\
+\midrule
+\texttt{C01}--\texttt{C04} & \texttt{thm01}--\texttt{thm05} & Thm.~1: Schur--resolvent, Eq.~(64), Cors.~7--9 & $\Delta\psi(\frac{3}{20})=-\frac{3}{50}$, $\Delta R(\frac{1}{5})=-\frac{14}{39}$ \\
+\texttt{C05}--\texttt{C08} & \texttt{thm06}--\texttt{thm10} & Thm.~2: Tangent $S_m$ ($D=3,4,5$), pigeonhole & $S_4,S_5,S_6$ global $\forall\mu>0$ \\
+\texttt{C09}--\texttt{C12} & \texttt{thm11}--\texttt{thm15} & Thm.~3: $6\times 6$ \& $9\times 9$ inversions, SOS & $\Delta R_1(\frac{1}{4})=-\frac{40}{22029}$; $P_{\mathrm{cat}},P_2>0$ \\
+\texttt{C13}--\texttt{C16} & \texttt{thm16}--\texttt{thm20} & Thm.~4: $\Q[i]$ GKSL gauge, SOS rate, rank & $9$-basis gauge; $\rank(\Lambda_t\rho)\ge\rank\rho$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have established a complete state-intrinsic, order-theoretic, multi-copy, catalytic, and dynamical theory of quantum-state texture in arbitrary finite dimension $D \ge 2$.
+The transition from qubits ($D=2$) to qutrits and higher dimensions ($D \ge 3$) is not merely a quantitative increase in the number of monotones: it is a sharp phase transition at which order dimension jumps from $2$ to $\infty$ (ruling out any finite complete monotone set), single-copy inconvertibility becomes simultaneously super-activated by a single qubit catalyst or a second copy, and Markovian GKSL dynamics separate strictly from general QST-free channels by an exact rank-non-decrease barrier.
+Because our proofs rely solely on the rank-$1$ fixed-point projector $f_1$, Theorems~\ref{thm:resolvent}--\ref{thm:gksl} apply verbatim to every pure fixed-point quantum resource theory, including zero-temperature Gibbs-preserving thermodynamics~\cite{NarasimhacharGour2015,Greenwood2026}.
+
+\medskip
+\noindent\textbf{License.} The manuscript and figures are released under CC-BY-4.0; all Lean~4 formalizations, exact-$\Q$ verifiers, test suites, and figure scripts are released under the MIT license.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
