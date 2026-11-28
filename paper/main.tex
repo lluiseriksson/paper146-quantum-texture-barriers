@@ -358,9 +358,9 @@ We say that $\rho \to \sigma$ exhibits \emph{catalytic super-activation} if $\rh
   \item[\emph{(2)}] \emph{Petz R\'enyi Mellin Monotones:} For every $\alpha \in [0,2]$, the Petz R\'enyi divergence $D_\alpha(f_1\|\rho) := \frac{1}{\alpha-1}\log \mel{f_1}{\rho^{1-\alpha}}{f_1}$ \textup{(}with $\alpha \in \{0,1,2\}$ by continuity\textup{)} is an exact additive QST monotone recovered from $R_\rho(\mu)$ via Mellin transforms:
   \begin{align}
     \mel{f_1}{\rho^{1-\alpha}}{f_1} &= \frac{\sin(\pi\alpha)}{\pi} \int_0^\infty \mu^{-\alpha}\bigl(1 - \mu R_\rho(\mu)\bigr)\,d\mu && (\alpha \in (0,1)), \label{eq:mellin-01}\\
-    \mel{f_1}{\rho^{1-\alpha}}{f_1} &= \frac{\sin(\pi(\alpha-1))}{\pi} \int_0^\infty \mu^{1-\alpha} R_\rho(\mu)\,d\mu && (\alpha \in (1,2)), \label{eq:mellin-12}
+    \mel{f_1}{\rho^{1-\alpha}}{f_1} &= \frac{\sin(\pi(\alpha-1))}{\pi} \int_0^\infty \mu^{1-\alpha} R_\rho(\mu)\,d\mu && (\alpha \in (1,2),\; s_\rho = 1), \label{eq:mellin-12}
   \end{align}
-  with $D_0(f_1\|\rho) = -\log(1-\mathcal{T}_g(\rho))$, $D_1(f_1\|\rho) = -\mel{f_1}{\log\rho}{f_1}$, and $D_2(f_1\|\rho) = -\log(1-\mathcal{T}_w(\rho))$.
+  with $D_\alpha(f_1\|\rho)=+\infty$ for $\alpha\in[1,2]$ whenever $s_\rho < 1$ (both sides of~\eqref{eq:mellin-12} diverging), and $D_0(f_1\|\rho) = -\log(1-\mathcal{T}_g(\rho))$, $D_1(f_1\|\rho) = -\mel{f_1}{\log\rho}{f_1}$, $D_2(f_1\|\rho) = -\log(1-\mathcal{T}_w(\rho))$.
   \item[\emph{(3)}] \emph{Sharp $D=2$ No-Activation:} For any qubit states $\rho,\sigma \in \mathcal{D}(\C^2)$, any integer $n \ge 1$, and any catalyst $\tau$ with $c_\tau > 0$ \textup{(}more generally $p_\tau > 0$\textup{)},
   \[
     \rho \to \sigma \quad\Longleftrightarrow\quad \rho^{\otimes n} \to \sigma^{\otimes n} \quad\Longleftrightarrow\quad \rho \otimes \tau \to \sigma \otimes \tau.
@@ -540,7 +540,7 @@ Summing over $\alpha$ yields~\eqref{eq:sos-dissipation} (Figure~\ref{fig:fig3}(a
 By de~Leon's normal form~\cite[Theorem~1]{deLeon2026Convertibility}, $\Lambda_t(\rho) = A_t \rho A_t^\dagger + \Phi_t(R)$ with both summands positive semidefinite.
 Therefore $\ker(\Lambda_t(\rho)) \subseteq \ker(A_t \rho A_t^\dagger)$, and invertibility of $A_t^\dagger$ injects $\ker(A_t \rho A_t^\dagger)$ onto $\ker(\rho)$, giving $\dim\ker(\Lambda_t(\rho)) \le \dim\ker(\rho)$, i.e.\ $\rank(\Lambda_t(\rho)) \ge \rank(\rho)$.
 (The same Liouville determinant argument $\det T(t) = \exp\int_0^t \Tr G(s)\,ds \neq 0$ extends verbatim to any integrable time-dependent CP-divisible Lindbladian $\mathcal{L}_t$.)
-Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every QST-free measure-and-prepare channel $\Lambda_\omega(X) = \Tr(f_1 X)f_1 + \Tr((\id_D-f_1)X)\omega$ annihilates every coherence block $\ket{v}\bra{f_1}$ ($\ket{v}\perp\ket{f_1}$) and hence has $T=0$ ($\det T = 0 \neq e^{t\Tr G}$), and every mixed-to-pure conversion of de~Leon's Corollary~9 drops $\rank(\rho) \ge 2$ to $\rank(\sigma)=1$, none can be realized by a finite-time QST-free GKSL semigroup (Figure~\ref{fig:fig3}(b)).
+Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every QST-free measure-and-prepare channel $\Lambda(X) = \sum_k \Tr(E_k X)\sigma_k$ ($E_k \succeq 0$, $\sum_k E_k = \id_D$) satisfies $\Lambda(f_1) = \sum_k \mel{f_1}{E_k}{f_1}\sigma_k = f_1$; by extremality of the pure state $f_1$, every index $k$ has either $\sigma_k = f_1$ or $\mel{f_1}{E_k}{f_1}=0$ (which forces $E_k\ket{f_1}=0$ since $E_k\succeq 0$ and thus $\Tr(E_k\ket{v}\bra{f_1})=\mel{f_1}{E_k}{v}=0$), so $\Lambda(\ket{v}\bra{f_1}) \in \operatorname{span}\{f_1\}$ and $T\ket{v} = f_1^\perp\Lambda(\ket{v}\bra{f_1})\ket{f_1} = 0$ for every $\ket{v}\perp\ket{f_1}$ (giving $T=0$, $\det T = 0 \neq e^{t\Tr G}$), and every mixed-to-pure conversion of de~Leon's Corollary~9 drops $\rank(\rho) \ge 2$ to $\rank(\sigma)=1$, none can be realized by a finite-time QST-free GKSL semigroup (Figure~\ref{fig:fig3}(b)).
 \end{proof}
 
 \begin{figure}[t]
@@ -554,7 +554,7 @@ Because complete reset drops $\rank(\id_D/D)=D$ to $\rank(f_1)=1$, every QST-fre
 \section{Machine-Checked Formalization and Zero-Float Certification}
 \label{sec:verification}
 
-The algebraic, SOS, combinatorial, and finite-dimensional cores of Theorems~\ref{thm:resolvent}--\ref{thm:gksl} (complementing the arbitrary-$D$ analytic proofs in Sections~\ref{sec:thm1}--\ref{sec:thm4}) are backed by a three-layer reproducible verification pipeline archived at tag \texttt{v1.0.2} of
+The algebraic, SOS, combinatorial, and finite-dimensional cores of Theorems~\ref{thm:resolvent}--\ref{thm:gksl} (complementing the arbitrary-$D$ analytic proofs in Sections~\ref{sec:thm1}--\ref{sec:thm4}) are backed by a three-layer reproducible verification pipeline archived at tag \texttt{v1.0.3} of
 \begin{center}
   \url{https://github.com/lluiseriksson/paper146-quantum-texture-barriers}
 \end{center}
