@@ -459,40 +459,26 @@ Package microtype Info: Loading generic protrusion settings for font family
  [1
 
 ] [2] [3] [4] [5]
-Overfull \hbox (16.2416pt too wide) in paragraph at lines 240--241
-\TU/lmr/m/it/10.95 with $\OML/cmm/m/it/10.95 p \OT1/cmr/m/n/10.95 = 3\OML/cmm/m
-/it/10.95 =\OT1/cmr/m/n/10.95 10\OML/cmm/m/it/10.95 ; x \OT1/cmr/m/n/10.95 = (1
-\OML/cmm/m/it/10.95 =\OT1/cmr/m/n/10.95 (5[])\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/
-n/10.95 0)[]\OML/cmm/m/it/10.95 ; R \OT1/cmr/m/n/10.95 = [](1\OML/cmm/m/it/10.9
-5 =\OT1/cmr/m/n/10.95 10\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 6\OML/cmm/m/it
-/10.95 =\OT1/cmr/m/n/10.95 10)$ \TU/lmr/m/it/10.95 and $\OML/cmm/m/it/10.95 q \
-OT1/cmr/m/n/10.95 = 4\OML/cmm/m/it/10.95 =\OT1/cmr/m/n/10.95 10\OML/cmm/m/it/10
-.95 ; y \OT1/cmr/m/n/10.95 = (3\OML/cmm/m/it/10.95 =\OT1/cmr/m/n/10.95 (5[])\OM
-L/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 0)[]\OML/cmm/m/it/10.95 ; S \OT1/cmr/m/n
-/10.95 =
- []
-
 File: figures/fig1_resolvent_refutation_and_sm.png Graphic file (type bmp)
 <figures/fig1_resolvent_refutation_and_sm.png>
-[6] [7] [8] [9] [10]
+ [6] [7] [8] [9]
 File: figures/fig2_catalytic_and_2copy_superactivation.png Graphic file (type b
 mp)
 <figures/fig2_catalytic_and_2copy_superactivation.png>
- [11] [12]
+ [10] [11] [12]
 File: figures/fig3_lindbladian_dissipation_and_rank_barrier.png Graphic file (t
 ype bmp)
 <figures/fig3_lindbladian_dissipation_and_rank_barrier.png>
- [13]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 561.
- [14] (main.bbl
-Underfull \hbox (badness 1043) in paragraph at lines 34--39
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 560.
+ [13] (main.bbl [14]
+Underfull \hbox (badness 1043) in paragraph at lines 40--45
 []\TU/lmr/m/n/10.95 Gilad Gour, Markus P. Müller, Varun Narasimhachar, Robert W
 . Spekkens, and
  []
 
 [15]) [16] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 49518D509D1D8FC86B2A7D4FC0398D94;2724.
+(rerunfilecheck)             Checksum: BBC0A99E4A888AA1AD9FA55AA2228739;2644.
  )
-Output written on main.xdv (16 pages, 359696 bytes).
+Output written on main.xdv (16 pages, 364952 bytes).

@@ -1,15 +1,16 @@
-# Paper 146 — Complete State-Intrinsic Resolvent Convertibility, Infinite Order Dimension, Catalytic and Multi-Copy Super-Activation, and Lindbladian Rank Barriers in Quantum-State Texture
+# Paper 146 — Quadratic-Ball Resolvent Duality, Infinite Order Dimension, Catalytic and Multi-Copy Super-Activation, and Lindbladian Rank Barriers in Quantum-State Texture
 
 **Author:** Lluis Eriksson (Independent Researcher, ORCID: `0009-0006-7494-9040`)  
 **Date:** November 28, 2026  
-**Target Repository:** `https://github.com/lluiseriksson/paper146-quantum-texture-barriers` (`v1.0.0`)  
+**Target Repository:** `https://github.com/lluiseriksson/paper146-quantum-texture-barriers` (`v1.0.1`)  
+**Companion Record:** `ARR-2026-2T3GNZ9H5K8N2V4G` (*Resolvent Characterization of Free State Convertibility in Quantum-State Texture*)  
 **Licenses:** MIT (code, Lean 4 formalization, tests, scripts) / CC-BY-4.0 (manuscript & figures)
 
 ---
 
 ## Overview
 
-Building on J. A. de Leon (*State convertibility in quantum-state texture from a general form of free operations*, arXiv:2611.34865v1), this repository establishes four complete structural, order-theoretic, multi-copy/catalytic, and Markovian dynamical theorems for the resource theory of quantum-state texture (QST) in arbitrary finite dimension $D \ge 2$:
+Building directly on J. A. de Leon (*State convertibility in quantum-state texture from a general form of free operations*, arXiv:2611.34865v1) and our companion scalar resolvent study (`ARR-2026-2T3GNZ9H5K8N2V4G`), this sequel establishes four complete structural, order-theoretic, multi-copy/catalytic, and Markovian dynamical theorems for the resource theory of quantum-state texture (QST) in arbitrary finite dimension $D \ge 2$:
 
 1. **Theorem 1 — Complete State-Intrinsic Resolvent Convertibility Criterion ($D \ge 2$):**
    Eliminates the existential channel/filter SDP variable completely by proving mutual equivalence of deterministic QST convertibility $\rho \to \sigma$ with:
